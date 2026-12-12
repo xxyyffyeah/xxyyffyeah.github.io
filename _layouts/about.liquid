@@ -81,37 +81,6 @@ layout: default
     </div>
   </section>
 
-  <!-- ============================== STATS ============================== -->
-  {% if home.stats %}
-    <section class="ax-section ax-section-tight">
-      <div class="ax-wrap">
-        <div class="ax-stats">
-          {% for s in home.stats %}
-            <div class="ax-stat ax-reveal" style="--d: {{ forloop.index0 | times: 80 }}ms">
-              <div class="ax-stat-num">
-                {%- if s.papers_count -%}
-                  {%- capture n -%}{% bibliography_count %}{%- endcapture -%}
-                  {%- assign n = n | strip -%}
-                {%- else -%}
-                  {%- assign n = s.value -%}
-                {%- endif -%}
-                <span
-                  {% unless s.plain %}
-                    class="ax-count" data-to="{{ n }}"
-                  {% endunless %}
-                >
-                  {{- n -}}
-                </span>
-                {{- s.suffix }}
-              </div>
-              <div class="ax-stat-label">{{ s.label }}</div>
-            </div>
-          {% endfor %}
-        </div>
-      </div>
-    </section>
-  {% endif %}
-
   <!-- ============================== RESEARCH ============================== -->
   <section class="ax-section ax-section-alt ax-bleed" id="research">
     <div class="ax-wrap">

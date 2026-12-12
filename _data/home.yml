@@ -1,6 +1,6 @@
 # -----------------------------------------------------------------------------
 # Content for the Apple-style home page (_layouts/about.liquid).
-# Edit this file to change the hero, stats, research tiles and "beyond" cards.
+# Edit this file to change the hero, research tiles and "beyond" cards.
 # -----------------------------------------------------------------------------
 
 hero:
@@ -16,22 +16,6 @@ hero:
     Seeing more with AI, from nanoscale microscopy to medical images.
   location: South Bend, IN
   timezone: America/Indiana/Indianapolis
-
-stats:
-  - value: 6
-    suffix: ""
-    label: Publications &amp; preprints
-    papers_count: true # computed from _bibliography/papers.bib at build time
-  - value: 3
-    suffix: ""
-    label: Universities, two continents
-  - value: 4
-    suffix: "+"
-    label: Years doing research
-  - value: 2022
-    suffix: ""
-    label: Head of Shanghai River Regatta, 3rd prize
-    plain: true
 
 research:
   - title: Biomedical Imaging

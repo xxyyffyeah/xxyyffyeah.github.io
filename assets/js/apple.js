@@ -1,4 +1,4 @@
-// Apple-inspired interactions: scroll reveal, typed hero, counters, tilt,
+// Apple-inspired interactions: scroll reveal, typed hero, tilt,
 // cursor spotlight, live clock, copy email, publication filters.
 (function () {
   "use strict";
@@ -217,48 +217,6 @@
     setTimeout(tick, hold + 600);
   }
 
-  /* ---------- Count-up numbers ---------- */
-  function initCounters() {
-    var nums = $all(".ax-count");
-    if (!nums.length) return;
-    function run(el) {
-      var to = parseFloat(el.getAttribute("data-to")) || 0;
-      if (reduceMotion) {
-        el.textContent = to;
-        return;
-      }
-      var start = null;
-      var dur = 1400;
-      function step(ts) {
-        if (!start) start = ts;
-        var p = Math.min((ts - start) / dur, 1);
-        var eased = 1 - Math.pow(1 - p, 4);
-        el.textContent = Math.round(to * eased);
-        if (p < 1) requestAnimationFrame(step);
-      }
-      requestAnimationFrame(step);
-    }
-    if (!("IntersectionObserver" in window)) {
-      nums.forEach(run);
-      return;
-    }
-    var io = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            run(entry.target);
-            io.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.6 }
-    );
-    nums.forEach(function (el) {
-      el.textContent = "0";
-      io.observe(el);
-    });
-  }
-
   /* ---------- Hero: tilt photo + parallax aurora ---------- */
   function initHero() {
     var hero = doc.querySelector(".ax-hero");
@@ -454,7 +412,6 @@
     initThemeToggle();
     initReveal();
     initTyped();
-    initCounters();
     initHero();
     initSpotlight();
     initClock();

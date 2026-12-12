@@ -813,10 +813,6 @@ footer.fixed-bottom {
   position: relative;
 }
 
-.ax-section-tight {
-  padding: 24px 0 96px;
-}
-
 .ax-section-alt {
   background: var(--ax-bg-alt);
 }
@@ -1181,38 +1177,6 @@ html[data-theme="dark"] .ax-aurora .ax-blob {
       text-decoration: none;
       background-size: 100% 2px;
     }
-  }
-}
-
-/* --- Stats --- */
-.ax-stats {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-}
-
-.ax-stat {
-  padding: 28px 24px;
-  border-radius: 24px;
-  background: var(--ax-card-on-bg);
-
-  .ax-stat-num {
-    font-size: clamp(40px, 5vw, 60px);
-    font-weight: 700;
-    line-height: 1;
-    letter-spacing: -0.04em;
-    font-variant-numeric: tabular-nums;
-    background: var(--ax-grad);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    margin-bottom: 10px;
-  }
-
-  .ax-stat-label {
-    font-size: 15px;
-    line-height: 1.35;
-    color: var(--ax-text-2);
   }
 }
 
@@ -1952,10 +1916,6 @@ html[data-theme="dark"] .ax-bcard:nth-child(3) .ax-bcard-icon {
     display: none;
   }
 
-  .ax-stats {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
   .ax-bento {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -1999,10 +1959,6 @@ html[data-theme="dark"] .ax-bcard:nth-child(3) .ax-bcard-icon {
   .ax-tile {
     min-height: 0;
     padding: 28px;
-  }
-
-  .ax-stat {
-    padding: 22px 18px;
   }
 
   .ax-news-item,
