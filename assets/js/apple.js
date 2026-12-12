@@ -32,15 +32,121 @@
     }, 2200);
   }
 
-  /* ---------- Navbar hairline on scroll ---------- */
+  /* ---------- Navbar: glass on scroll, hide/reveal, sliding hover pill ---------- */
   function initNav() {
     var nav = doc.getElementById("navbar");
     if (!nav) return;
-    var onScroll = function () {
-      nav.classList.toggle("ax-scrolled", window.scrollY > 8);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
+    var hasHero = !!doc.querySelector(".ax-hero");
+    var collapse = nav.querySelector(".navbar-collapse");
+    var lastY = window.scrollY;
+    var ticking = false;
+
+    function menuOpen() {
+      return collapse && (collapse.classList.contains("show") || collapse.classList.contains("collapsing"));
+    }
+
+    function update() {
+      ticking = false;
+      var y = window.scrollY;
+      nav.classList.toggle("ax-scrolled", y > 8);
+      nav.classList.toggle("ax-over-hero", hasHero && y <= 8 && !menuOpen());
+      // Hide when scrolling down past the fold, reveal as soon as the reader scrolls up.
+      if (!reduceMotion && !menuOpen() && y > 320 && y > lastY + 6) {
+        root.classList.add("ax-nav-hidden");
+      } else if (y < lastY - 6 || y <= 320) {
+        root.classList.remove("ax-nav-hidden");
+      }
+      lastY = y;
+    }
+    update();
+    window.addEventListener(
+      "scroll",
+      function () {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      },
+      { passive: true }
+    );
+    // Reveal the bar when the pointer reaches the top edge or focus enters it.
+    doc.addEventListener("pointermove", function (e) {
+      if (e.clientY < 12) root.classList.remove("ax-nav-hidden");
+    });
+    nav.addEventListener("focusin", function () {
+      root.classList.remove("ax-nav-hidden");
+    });
+
+    // Stagger index for the mobile menu animation.
+    $all(".navbar-nav > li", nav).forEach(function (li, i) {
+      li.style.setProperty("--i", i);
+    });
+    if (collapse && window.jQuery) {
+      window.jQuery(collapse).on("show.bs.collapse hidden.bs.collapse", update);
+    }
+
+    // Sliding pill that follows the hovered link and rests on the current page.
+    var list = nav.querySelector(".navbar-nav");
+    if (!list) return;
+    var links = $all(".nav-item > a.nav-link", list);
+    if (!links.length) return;
+    var pill = doc.createElement("span");
+    pill.className = "ax-nav-pill";
+    pill.setAttribute("aria-hidden", "true");
+    list.insertBefore(pill, list.firstChild);
+    var activeLink = list.querySelector(".nav-item.active > a.nav-link");
+    var wide = window.matchMedia("(min-width: 576px)");
+
+    function place(link, instant) {
+      if (!link || !wide.matches) {
+        pill.classList.remove("is-on");
+        return;
+      }
+      var lr = list.getBoundingClientRect();
+      var r = link.getBoundingClientRect();
+      if (instant) pill.classList.add("no-anim");
+      pill.style.width = r.width + "px";
+      pill.style.height = r.height + "px";
+      pill.style.transform = "translate(" + (r.left - lr.left) + "px," + (r.top - lr.top) + "px)";
+      pill.classList.add("is-on");
+      pill.classList.toggle("is-rest", link === activeLink);
+      if (instant) {
+        void pill.offsetWidth;
+        pill.classList.remove("no-anim");
+      }
+    }
+
+    links.forEach(function (link) {
+      link.addEventListener("pointerenter", function () {
+        place(link);
+      });
+      link.addEventListener("focus", function () {
+        place(link);
+      });
+    });
+    list.addEventListener("pointerleave", function () {
+      place(activeLink);
+    });
+    list.addEventListener("focusout", function (e) {
+      if (!list.contains(e.relatedTarget)) place(activeLink);
+    });
+    function rest() {
+      place(activeLink, true);
+    }
+    window.addEventListener("resize", rest);
+    if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(rest);
+    rest();
+  }
+
+  /* ---------- Theme toggle: spin the icon on click ---------- */
+  function initThemeToggle() {
+    var btn = doc.getElementById("light-toggle");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      btn.classList.remove("ax-spin");
+      void btn.offsetWidth;
+      btn.classList.add("ax-spin");
+    });
   }
 
   /* ---------- Scroll reveal ---------- */
@@ -345,6 +451,7 @@
 
   function init() {
     initNav();
+    initThemeToggle();
     initReveal();
     initTyped();
     initCounters();

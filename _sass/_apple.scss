@@ -170,11 +170,21 @@ a {
   opacity: 1;
   box-shadow: none !important;
   transition:
+    transform 0.45s $ax-ease-out,
     border-color 0.3s $ax-ease,
-    background-color 0.3s $ax-ease;
+    background-color 0.3s $ax-ease,
+    box-shadow 0.3s $ax-ease;
 
   &.ax-scrolled {
     border-bottom-color: var(--ax-line);
+    box-shadow: 0 1px 16px rgba(0, 0, 0, 0.04) !important;
+  }
+
+  // Fully clear over the home hero until the page scrolls.
+  &.ax-over-hero {
+    background-color: transparent !important;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 
   > .container {
@@ -182,30 +192,68 @@ a {
   }
 }
 
+// Hide while reading downwards, slide back on scroll up.
+html.ax-nav-hidden .navbar {
+  transform: translateY(-100%);
+}
+
 .navbar.navbar-light {
   .navbar-brand {
-    font-size: 19px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 17px;
     font-weight: 600 !important;
     letter-spacing: -0.02em;
     color: var(--ax-text);
     padding: 0;
 
+    .ax-brand-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: 50% 18%;
+      background: linear-gradient(160deg, #dbeafe 0%, #ede9fe 45%, #fce7f3 100%);
+      box-shadow: 0 0 0 1px var(--ax-line);
+      transition:
+        transform 0.5s $ax-ease-out,
+        box-shadow 0.3s $ax-ease;
+    }
+
     &:hover {
-      opacity: 0.7;
+      color: var(--ax-text);
+
+      .ax-brand-avatar {
+        transform: scale(1.14) rotate(-8deg);
+        box-shadow: 0 0 0 2px var(--ax-blue);
+      }
     }
   }
 
+  .navbar-nav {
+    position: relative;
+    align-items: center;
+    gap: 2px;
+  }
+
   .navbar-nav .nav-item .nav-link {
+    position: relative;
+    z-index: 1;
     font-size: 13px;
     font-weight: 400;
     letter-spacing: -0.01em;
     text-transform: capitalize;
     color: var(--ax-text);
-    opacity: 0.8;
-    padding: 0.5rem 0.75rem;
-    transition: opacity 0.2s $ax-ease;
+    opacity: 0.72;
+    padding: 6px 12px;
+    border-radius: 980px;
+    transition:
+      opacity 0.2s $ax-ease,
+      color 0.2s $ax-ease;
 
-    &:hover {
+    &:hover,
+    &:focus-visible {
       opacity: 1;
       color: var(--ax-text);
     }
@@ -215,19 +263,158 @@ a {
     font-weight: 600;
     color: var(--ax-text);
     opacity: 1;
+
+    // small dot under the current page
+    &::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -2px;
+      width: 4px;
+      height: 4px;
+      margin-left: -2px;
+      border-radius: 50%;
+      background: var(--ax-blue);
+    }
   }
 }
 
-#search-toggle .nav-link {
-  font-size: 12px !important;
-  color: var(--ax-text-2) !important;
+// Pill that glides under the hovered link (positioned by apple.js).
+.ax-nav-pill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 0;
+  border-radius: 980px;
+  background: rgba(128, 128, 128, 0.16);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 0.5s cubic-bezier(0.34, 1.36, 0.64, 1),
+    width 0.5s cubic-bezier(0.34, 1.36, 0.64, 1),
+    height 0.3s $ax-ease,
+    opacity 0.25s $ax-ease,
+    background-color 0.25s $ax-ease;
+
+  &.is-on {
+    opacity: 1;
+  }
+
+  &.is-rest {
+    background: rgba(128, 128, 128, 0.1);
+  }
+
+  &.no-anim {
+    transition: none;
+  }
+}
+
+// Search: a real pill with a key cap.
+#search-toggle {
+  padding: 0;
+  border: 0;
+  background: none;
+  margin-left: 8px;
+
+  .ax-search-pill {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px !important;
+    color: var(--ax-text-2) !important;
+    opacity: 1 !important;
+    padding: 4px 5px 4px 11px !important;
+    border-radius: 980px;
+    border: 1px solid var(--ax-line);
+    background: var(--ax-glass);
+    transition:
+      color 0.2s $ax-ease,
+      border-color 0.2s $ax-ease,
+      background-color 0.2s $ax-ease,
+      box-shadow 0.3s $ax-ease,
+      transform 0.2s $ax-ease;
+
+    i {
+      font-size: 14px;
+    }
+
+    kbd {
+      font-family: var(--ax-font);
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 1;
+      padding: 4px 7px;
+      border-radius: 980px;
+      color: var(--ax-text-2);
+      background: rgba(128, 128, 128, 0.14);
+      box-shadow: none;
+      text-transform: uppercase;
+    }
+  }
+
+  &:hover .ax-search-pill,
+  &:focus-visible .ax-search-pill {
+    color: var(--ax-text) !important;
+    border-color: var(--ax-text-3);
+    background: var(--ax-bg);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  }
+
+  &:active .ax-search-pill {
+    transform: scale(0.96);
+  }
+}
+
+// Theme toggle: round button, icon spins in on change.
+.toggle-container {
+  display: flex;
+  align-items: center;
+  margin-left: 6px;
 }
 
 #light-toggle {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   color: var(--ax-text);
+  background: transparent;
   opacity: 0.8;
+  transition:
+    background-color 0.2s $ax-ease,
+    opacity 0.2s $ax-ease,
+    transform 0.2s $ax-ease;
+
+  i[id] {
+    font-size: 17px;
+    padding: 0 !important;
+  }
 
   &:hover {
+    color: var(--ax-text);
+    background: rgba(128, 128, 128, 0.16);
+    opacity: 1;
+  }
+
+  &:active {
+    transform: scale(0.9);
+  }
+
+  &.ax-spin i[id] {
+    animation: ax-spin 0.6s $ax-ease-out;
+  }
+}
+
+@keyframes ax-spin {
+  from {
+    transform: rotate(-150deg) scale(0.4);
+    opacity: 0;
+  }
+  to {
+    transform: none;
     opacity: 1;
   }
 }
@@ -244,14 +431,87 @@ a {
     background-color: var(--ax-nav-bg-solid) !important;
   }
 
-  .navbar-collapse.show,
-  .navbar-collapse.collapsing {
-    padding-bottom: 12px;
+  .navbar.ax-over-hero {
+    background-color: transparent !important;
+  }
 
-    .nav-link {
-      font-size: 17px !important;
-      padding: 10px 0 !important;
+  // Open menu: a full-screen opaque sheet, like Apple's mobile nav.
+  .navbar:has(.navbar-collapse.show),
+  .navbar:has(.navbar-collapse.collapsing) {
+    background-color: var(--ax-bg) !important;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .navbar-collapse.show {
+    min-height: calc(100vh - #{$ax-nav-h});
+    min-height: calc(100svh - #{$ax-nav-h});
+  }
+
+  .navbar-toggler {
+    border: 0;
+    padding: 8px 4px;
+
+    &:focus {
+      outline: none;
+      box-shadow: none;
     }
+  }
+
+  .ax-nav-pill {
+    display: none;
+  }
+
+  .navbar-collapse {
+    text-align: left !important;
+  }
+
+  .navbar.navbar-light .navbar-nav {
+    align-items: stretch;
+    gap: 0;
+    padding: 8px 0 16px;
+  }
+
+  .navbar.navbar-light .navbar-nav .nav-item .nav-link {
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    opacity: 0.9;
+    padding: 9px 0;
+    border-radius: 0;
+
+    &::after {
+      display: none;
+    }
+  }
+
+  .navbar.navbar-light .navbar-nav .nav-item.active > .nav-link {
+    color: var(--ax-blue);
+  }
+
+  .navbar-collapse.show .navbar-nav > li,
+  .navbar-collapse.collapsing .navbar-nav > li {
+    animation: ax-menu-in 0.45s $ax-ease-out both;
+    animation-delay: calc(var(--i, 0) * 35ms);
+  }
+
+  #search-toggle {
+    margin: 10px 0 0;
+  }
+
+  .toggle-container {
+    margin: 10px 0 0;
+  }
+}
+
+@keyframes ax-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
@@ -259,6 +519,12 @@ a {
 progress {
   top: $ax-nav-h;
   height: 2px;
+  transition: top 0.45s $ax-ease-out;
+}
+
+html.ax-nav-hidden progress,
+html.ax-nav-hidden .progress-container {
+  top: 0;
 }
 
 progress::-webkit-progress-value {
@@ -538,7 +804,8 @@ footer.fixed-bottom {
  * Home
  * ------------------------------------------------------------------------- */
 .ax-home {
-  margin-top: -3rem; // cancel .container.mt-5 from the default layout
+  // cancel .container.mt-5 and the body's nav padding so the hero runs under the bar
+  margin-top: calc(-3rem - #{$ax-nav-h});
 }
 
 .ax-section {
@@ -565,11 +832,11 @@ footer.fixed-bottom {
 /* --- Hero --- */
 .ax-hero {
   position: relative;
-  min-height: calc(100vh - #{$ax-nav-h});
-  min-height: calc(100svh - #{$ax-nav-h});
+  min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   align-items: center;
-  padding: 64px 0 112px;
+  padding: #{64px + $ax-nav-h} 0 112px;
   overflow: hidden;
 }
 
@@ -1677,7 +1944,7 @@ html[data-theme="dark"] .ax-bcard:nth-child(3) .ax-bcard-icon {
   }
 
   .ax-hero {
-    padding-top: 40px;
+    padding-top: #{40px + $ax-nav-h};
     min-height: 0;
   }
 
@@ -1782,7 +2049,14 @@ html[data-theme="dark"] .ax-bcard:nth-child(3) .ax-bcard-icon {
 
   .ax-tilt,
   .ax-tile,
-  .ax-bcard {
+  .ax-bcard,
+  .ax-nav-pill,
+  .navbar {
     transition: none;
+  }
+
+  #light-toggle.ax-spin i[id],
+  .navbar-collapse .navbar-nav > li {
+    animation: none !important;
   }
 }

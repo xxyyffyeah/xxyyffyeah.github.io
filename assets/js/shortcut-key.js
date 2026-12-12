@@ -2,10 +2,14 @@
 document.addEventListener("readystatechange", () => {
   if (document.readyState === "interactive") {
     let isMac = navigator.platform.toUpperCase().indexOf("MAC") >= 0;
-    let shortcutKeyElement = document.querySelector("#search-toggle .nav-link");
+    let shortcutKeyElement = document.querySelector("#search-toggle kbd") || document.querySelector("#search-toggle .nav-link");
     if (shortcutKeyElement && isMac) {
       // use the unicode for command key
-      shortcutKeyElement.innerHTML = '&#x2318; k <i class="ti ti-search"></i>';
+      if (shortcutKeyElement.tagName === "KBD") {
+        shortcutKeyElement.innerHTML = "&#x2318; K";
+      } else {
+        shortcutKeyElement.innerHTML = '&#x2318; k <i class="ti ti-search"></i>';
+      }
     }
   }
 });

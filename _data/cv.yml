@@ -1,10 +1,11 @@
 # -----------------------------------------------------------------------------
-# CV content rendered by _pages/cv.md (Apple-style layout).
+# CV content rendered by _pages/cv.html (Apple-style layout).
 # Each section has a `type`:
 #   entries -> timeline cards (when / title / org / bullets)
 #   skills  -> labelled tag rows
 #   text    -> a single paragraph
-# Publications are pulled automatically from _bibliography/papers.bib.
+#   publications -> pulled automatically from _bibliography/papers.bib
+# Source: assets/pdf/Yifan_Xu_Resume_phd.pdf (Overleaf export, Dec. 2026)
 # -----------------------------------------------------------------------------
 
 pdf: Yifan_Xu_Resume_phd.pdf
@@ -13,25 +14,25 @@ sections:
   - title: Education
     type: entries
     items:
-      - when: 2026 – Present
+      - when: Aug. 2026 – Present
         title: Ph.D. in Computer Science and Engineering
         org: University of Notre Dame · Notre Dame, IN
         bullets:
-          - "Advisor: Prof. Danny Z. Chen. Research on biomedical imaging."
-      - when: 2024 – 2026
+          - "Advisor: Prof. Danny Z. Chen"
+      - when: Aug. 2024 – May 2026
         title: M.S. in Information Management
         org: University of Illinois Urbana-Champaign · Champaign, IL
         bullets:
           - GPA 4.0 / 4.0
-      - when: 2020 – 2024
+      - when: Sep. 2020 – Jun. 2024
         title: B.Eng. in Computer Science
         org: ShanghaiTech University · Shanghai, China
 
   - title: Research Interests
     type: text
     text: >
-      Biomedical imaging, vision-language models (VLMs), large language models (LLMs),
-      autonomous LLM agents, and AI for Science.
+      I study computer vision for surgical video understanding, with broader interests
+      in 3D reconstruction and multimodal reasoning.
 
   - title: Publications
     type: publications
@@ -39,12 +40,18 @@ sections:
   - title: Research Experience
     type: entries
     items:
-      - when: Feb. 2025 – 2026
+      - when: Aug. 2026 – Present
+        title: Graduate Research Assistant
+        org: "University of Notre Dame · Advisor: Prof. Danny Z. Chen"
+        bullets:
+          - <strong>INCISE - Training-Free In-Context Segmentation of Surgical Videos</strong>. Selects 10 frames from other surgeries for annotation using DINOv3 patch features, covering the anatomy and instruments visible in each target video.
+          - Transfers labels from those references to each target frame and uses the masks as memory for a frozen SAM 3 tracker, reaching 67.2% mIoU across six surgical benchmarks without target-video annotations.
+      - when: Feb. 2025 – May 2026
         title: Graduate Research Intern
         org: "University of Illinois Urbana-Champaign · Advisors: Prof. James M. Rehg &amp; Prof. Haohan Wang"
         bullets:
-          - <strong>Aligning VLM Abstract Reasoning with Humans</strong> (Oct. 2025 –). Aligning VLM abstract reasoning with human cognition using SFT and GRPO, focusing on out-of-distribution performance.
-          - <strong>Pick Your Textual Gradients</strong> (Jun. – Sep. 2025). A framework that stabilizes automated prompt optimization with Error-Driven Refinement, which learns only from incorrect outputs, and Regularized Verification, which prevents over-specialization.
+          - <strong>Aligning VLM Abstract Reasoning with Humans</strong> (Oct. – Nov. 2025). Aligning VLM abstract reasoning with human cognition using SFT and GRPO, focusing on out-of-distribution performance.
+          - <strong>STEVE - Stabilizing Textual Gradient-Based Prompt Optimization</strong> (Jun. – Sep. 2025). A framework that stabilizes automated prompt optimization with Error-Driven Refinement, which learns only from incorrect outputs, and Regularized Verification, which prevents over-specialization.
           - <strong>Tracing LLM Reasoning with Strategic Games</strong> (Feb. – May 2025). Designed the Turn-based Attribute Game for AdvGameBench and evaluated 12 state-of-the-art LLMs on process-level metrics such as Correction Success Rate and Over-Budget Rate.
       - when: Feb. 2023 – Jan. 2024
         title: Undergraduate Research Intern
@@ -56,6 +63,9 @@ sections:
   - title: Industry Experience
     type: entries
     items:
+      - when: Present
+        title: Co-founder
+        org: Topcited
       - when: Sep. 2023 – Jan. 2024
         title: Digital Transformation Intern
         org: Tektronix, Inc. · Shanghai, China
@@ -67,7 +77,7 @@ sections:
   - title: Open Source
     type: entries
     items:
-      - when: Jun. 2025 – Present
+      - when: Jun. – Aug. 2025
         title: VizSeed
         org: Domain-specific language for VChart and VTable · TypeScript
         bullets:
@@ -79,14 +89,25 @@ sections:
         bullets:
           - Added dynamic re-aggregation of totals and subtotals to the PivotTable component when cells are edited, with unit tests, demos and documentation.
 
+  - title: Academic Service
+    type: entries
+    items:
+      - when: 2027
+        title: Area Chair
+        org: The Web Conference (WWW 2027)
+      - when: 2026
+        title: Reviewer
+        org: CV4CHL Workshop at CVPR 2026
+
   - title: Teaching
     type: entries
     items:
+      - when: Fall 2026
+        title: Teaching Assistant, CSE 40113 Design and Analysis of Algorithms
+        org: University of Notre Dame
       - when: Spring 2023
         title: Teaching Assistant, CS100 Introduction to Programming
         org: ShanghaiTech University
-        bullets:
-          - Held weekly office hours on C/C++ and graded assignments, quizzes and exams.
 
   - title: Honors &amp; Activities
     type: entries
@@ -99,8 +120,8 @@ sections:
     type: skills
     items:
       - name: Languages
-        tags: [Python, TypeScript, JavaScript, Java, SQL, R, MATLAB, Shell]
+        tags: [Python, Java, TypeScript, JavaScript, SQL, HTML/CSS, R, MATLAB, Shell]
       - name: ML &amp; Data
         tags: [PyTorch, TensorFlow, NumPy, Pandas, Matplotlib]
       - name: Tools
-        tags: [Docker, AWS, Linux, Git, PostgreSQL, MySQL, MongoDB]
+        tags: [Docker, AWS, Linux, Git, PostgreSQL, MySQL, Microsoft SQL, MongoDB]

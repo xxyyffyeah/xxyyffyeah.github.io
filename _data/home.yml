@@ -40,8 +40,8 @@ research:
     size: wide
     kicker: Now at Notre Dame
     text: >
-      My Ph.D. work with Prof. Danny Z. Chen focuses on biomedical image analysis:
-      building models that make medical and scientific images easier to read.
+      My Ph.D. work with Prof. Danny Z. Chen centers on computer vision for surgical
+      video understanding, such as INCISE, training-free in-context segmentation of surgical videos.
   - title: Multimodal Reasoning
     icon: ti-eye
     accent: purple
