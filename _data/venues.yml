@@ -1,9 +1,16 @@
-"AJP":
-  url: https://aapt.scitation.org/journal/ajp
-  color: "#00369f"
+# Venue badges shown next to publications (key = the bib entry's `abbr` field).
+"KDD":
+  color: "#0071e3"
 
-"PhysRev":
-  url: https://journals.aps.org/
+"IROS":
+  color: "#c93400"
 
-"Vision":
-  color: "#009f36"
+"PR":
+  color: "#248a3d"
+
+"arXiv":
+  url: https://arxiv.org/
+  color: "#b31b1b"
+
+"Preprint":
+  color: "#6e6e73"

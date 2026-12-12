@@ -1,0 +1,112 @@
+# -----------------------------------------------------------------------------
+# Content for the Apple-style home page (_layouts/about.liquid).
+# Edit this file to change the hero, research tiles, journey and "beyond" cards.
+# -----------------------------------------------------------------------------
+
+hero:
+  eyebrow: Ph.D. Student · University of Notre Dame
+  headline: Yifan Xu.
+  # The rotating words after "Working on"
+  rotating:
+    - Biomedical Imaging.
+    - Vision-Language Models.
+    - LLM Agents.
+    - AI for Science.
+  tagline: >
+    Seeing more with AI, from nanoscale microscopy to medical images.
+  location: South Bend, IN
+  timezone: America/Indiana/Indianapolis
+
+stats:
+  - value: 6
+    suffix: ""
+    label: Publications &amp; preprints
+    papers_count: true # computed from _bibliography/papers.bib at build time
+  - value: 3
+    suffix: ""
+    label: Universities, two continents
+  - value: 4
+    suffix: "+"
+    label: Years doing research
+  - value: 2022
+    suffix: ""
+    label: Head of Shanghai River Regatta, 3rd prize
+    plain: true
+
+research:
+  - title: Biomedical Imaging
+    icon: ti-heartbeat
+    accent: blue
+    size: wide
+    kicker: Now at Notre Dame
+    text: >
+      My Ph.D. work with Prof. Danny Z. Chen focuses on biomedical image analysis:
+      building models that make medical and scientific images easier to read.
+  - title: Multimodal Reasoning
+    icon: ti-eye
+    accent: purple
+    kicker: VLMs
+    text: >
+      Aligning vision-language models' abstract reasoning with human cognition
+      using SFT and GRPO, with a focus on out-of-distribution generalization.
+  - title: LLM Optimization &amp; Agents
+    icon: ti-sparkles
+    accent: pink
+    kicker: LLMs
+    text: >
+      Stabilizing automatic prompt optimization, tracing LLM reasoning with
+      strategic games, and aligning conversational recommenders for safety.
+  - title: AI for Science
+    icon: ti-atom
+    accent: orange
+    size: wide
+    kicker: Microscopy · 3D
+    text: >
+      NanoNeRF reconstructs nanoscale objects in 360° under a scanning electron
+      microscope with a parallel-projection NeRF, raising average PSNR from 22.3 to 28.1.
+
+journey:
+  - years: 2020 — 2024
+    place: ShanghaiTech University
+    role: B.Eng. in Computer Science
+    detail: AMNR Lab with Prof. Song Liu, CS100 teaching assistant, and the university rowing team.
+    color: "#7a1f2b"
+    accent: "#ffb4a2"
+  - years: 2023 — 2024
+    place: Tektronix, Inc.
+    role: Digital Transformation Intern
+    detail: Built supplier-management apps and finance automation pipelines in Shanghai.
+    color: "#1d1d1f"
+    accent: "#2997ff"
+  - years: 2024 — 2026
+    place: University of Illinois Urbana-Champaign
+    role: M.S. in Information Management
+    detail: Research with Prof. James M. Rehg and Prof. Haohan Wang on LLM and VLM reasoning.
+    color: "#13294b"
+    accent: "#ff5f05"
+  - years: 2026 — Now
+    place: University of Notre Dame
+    role: Ph.D. in Computer Science &amp; Engineering
+    detail: Advised by Prof. Danny Z. Chen. Biomedical imaging.
+    color: "#0c2340"
+    accent: "#c99700"
+
+beyond:
+  - title: Rowing
+    kicker: Sport
+    text: Former member of the ShanghaiTech rowing team. Third prize at the 2022 Head of Shanghai River Regatta.
+    image: rowing.png
+    link: /assets/img/rowing.png
+    link_text: See the photo
+  - title: Poker Lab
+    kicker: Interactive
+    text: An interactive tool for preflop raise-first-in and defense ranges by position.
+    icon: ti-cards
+    link: /poker-rfi/
+    link_text: Try it
+  - title: Open Source
+    kicker: TypeScript
+    text: VizSeed, a DSL for VChart and VTable, plus contributions to @VisActor/VTable pivot tables.
+    icon: ti-brand-github
+    link: https://github.com/xxyyffyeah/VizSeed
+    link_text: View on GitHub

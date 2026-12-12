@@ -7,14 +7,13 @@ first_name: Yifan
 middle_name:
 last_name: Xu
 contact_note: >
-  You can even add a little note about which of these is the best way to reach you.
+  Questions about my research, ideas for collaboration, or just want to talk rowing? Email is the best way to reach me.
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  Hi, I'm Yifan Xu, a master's student at University of Illinois at Urbana-Champaign.
+  Yifan Xu is a Ph.D. student in Computer Science and Engineering at the University of Notre Dame, working on biomedical imaging and multimodal AI.
 footer_text: >
-  Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
-  Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
-  Photos from <a href="https://unsplash.com" target="_blank">Unsplash</a>.
-keywords: jekyll, jekyll-theme, academic-website, portfolio-website # add your own keywords or leave empty
+  Built with <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> and <a href="https://github.com/alshedivat/al-folio">al-folio</a>.
+  Hosted on <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
+keywords: Yifan Xu, Notre Dame, biomedical imaging, multimodal AI, vision-language models, LLM # add your own keywords or leave empty
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: favicon.ico # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
 
@@ -47,14 +46,14 @@ repo_trophies:
 # -----------------------------------------------------------------------------
 
 navbar_fixed: true
-footer_fixed: true
+footer_fixed: false
 search_enabled: true
 socials_in_search: true
 posts_in_search: true
 bib_search: true
 
 # Dimensions
-max_width: 930px
+max_width: 1040px
 
 # TODO: add layout settings (single page vs. multi-page)
 
@@ -441,7 +440,7 @@ third_party_libraries:
     version: "5.5.0"
   google_fonts:
     url:
-      fonts: "https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&display=swap"
+      fonts: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
   highlightjs:
     integrity:
       css:

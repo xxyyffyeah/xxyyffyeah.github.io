@@ -1,97 +1,106 @@
-- title: General Information
-  type: map
-  contents:
-    - name: Full Name
-      value: Albert Einstein
-    - name: Date of Birth
-      value: 14th March 1879
-    - name: Languages
-      value: English, German
+# -----------------------------------------------------------------------------
+# CV content rendered by _pages/cv.md (Apple-style layout).
+# Each section has a `type`:
+#   entries -> timeline cards (when / title / org / bullets)
+#   skills  -> labelled tag rows
+#   text    -> a single paragraph
+# Publications are pulled automatically from _bibliography/papers.bib.
+# -----------------------------------------------------------------------------
 
-- title: Education
-  type: time_table
-  contents:
-    - title: PhD
-      institution: University of Zurich, Zurich, Switzerland
-      year: 1905
-      description:
-        - Description 1.
-        - Description 2.
-        - title: Description 3.
-          contents:
-            - Sub-description 1.
-            - Sub-description 2.
-    - title: Federal teaching diploma
-      institution: Eidgenössische Technische Hochschule, Zurich, Switzerland
-      year: 1900
-      description:
-        - Description 1.
-        - Description 2.
+pdf: Yifan_Xu_Resume_phd.pdf
 
-- title: Experience
-  type: time_table
-  contents:
-    - title: Professor of Theoretical Physics
-      institution: Institute for Advanced Study, Princeton University
-      year: 1933 - 1955
-      description:
-        - Description 1.
-        - Description 2.
-        - title: Description 3.
-          contents:
-            - Sub-description 1.
-            - Sub-description 2.
-    - title: Visiting Professor
-      institution: California Institute of Technology, Pasadena, California, US
-      year: 1933
-      description:
-        - Description 1.
-        - Description 2.
+sections:
+  - title: Education
+    type: entries
+    items:
+      - when: 2026 – Present
+        title: Ph.D. in Computer Science and Engineering
+        org: University of Notre Dame · Notre Dame, IN
+        bullets:
+          - "Advisor: Prof. Danny Z. Chen. Research on biomedical imaging."
+      - when: 2024 – 2026
+        title: M.S. in Information Management
+        org: University of Illinois Urbana-Champaign · Champaign, IL
+        bullets:
+          - GPA 4.0 / 4.0
+      - when: 2020 – 2024
+        title: B.Eng. in Computer Science
+        org: ShanghaiTech University · Shanghai, China
 
-    - title: Director
-      institution: Kaiser Wilhelm Institute for Physics, Berlin, Germany.
-      year: 1917-1933
+  - title: Research Interests
+    type: text
+    text: >
+      Biomedical imaging, vision-language models (VLMs), large language models (LLMs),
+      autonomous LLM agents, and AI for Science.
 
-    - title: Professor of Theoretical Physics
-      institution: Karl-Ferdinand University, Prague, Czechoslovakia
-      year: 1911 - 1917
-      description:
+  - title: Publications
+    type: publications
 
-    - title: Associate Professor of Theoretical Physics
-      institution: University of Zurich, Zurich, Switzerland
-      year: 1909 - 1911
+  - title: Research Experience
+    type: entries
+    items:
+      - when: Feb. 2025 – 2026
+        title: Graduate Research Intern
+        org: "University of Illinois Urbana-Champaign · Advisors: Prof. James M. Rehg &amp; Prof. Haohan Wang"
+        bullets:
+          - <strong>Aligning VLM Abstract Reasoning with Humans</strong> (Oct. 2025 –). Aligning VLM abstract reasoning with human cognition using SFT and GRPO, focusing on out-of-distribution performance.
+          - <strong>Pick Your Textual Gradients</strong> (Jun. – Sep. 2025). A framework that stabilizes automated prompt optimization with Error-Driven Refinement, which learns only from incorrect outputs, and Regularized Verification, which prevents over-specialization.
+          - <strong>Tracing LLM Reasoning with Strategic Games</strong> (Feb. – May 2025). Designed the Turn-based Attribute Game for AdvGameBench and evaluated 12 state-of-the-art LLMs on process-level metrics such as Correction Success Rate and Over-Budget Rate.
+      - when: Feb. 2023 – Jan. 2024
+        title: Undergraduate Research Intern
+        org: "ShanghaiTech University · Advisor: Prof. Song Liu"
+        bullets:
+          - <strong>NanoNeRF</strong> (Oct. 2023 – Jan. 2024). Replaced NeRF's pinhole camera model with parallel projection to match SEM imaging, enabling fast 360° reconstruction of nanotubes and raising average PSNR from 22.3 to 28.13.
+          - <strong>Review of Deep-Learning-Based Super-Resolution</strong> (Feb. – Sep. 2023). Surveyed blind and non-blind super-resolution methods, from taxonomy to applications.
 
-- title: Open Source Projects
-  type: time_table
-  contents:
-    - title: <a href="https://github.com/alshedivat/al-folio">al-folio</a>
-      year: 2015-now
-      description: A beautiful, simple, clean, and responsive Jekyll theme for academics.
+  - title: Industry Experience
+    type: entries
+    items:
+      - when: Sep. 2023 – Jan. 2024
+        title: Digital Transformation Intern
+        org: Tektronix, Inc. · Shanghai, China
+        bullets:
+          - Built a Power Apps supplier-management application that automated approval requests and reminders for the finance team.
+          - Developed RESTful APIs with Power Automate for supplier CRUD operations, backed by SharePoint and Microsoft SQL.
+          - Automated daily bank-receipt processing in Python, from Outlook attachments to cleaned Excel reports.
 
-- title: Honors and Awards
-  type: time_table
-  contents:
-    - year: 1921
-      items:
-        - Nobel Prize in Physics
-        - Matteucci Medal
-    - year: 2029
-      items:
-        - Max Planck Medal
+  - title: Open Source
+    type: entries
+    items:
+      - when: Jun. 2025 – Present
+        title: VizSeed
+        org: Domain-specific language for VChart and VTable · TypeScript
+        bullets:
+          - Designed a declarative DSL for multi-dimensional data visualization that reduces chart configuration complexity by 80% and switches chart types without rewriting specs.
+          - Built a dimension–measure pipeline that renders the same spec on both the VChart and VTable engines.
+      - when: May 2025
+        title: "@VisActor/VTable"
+        org: Contributor · TypeScript, JavaScript
+        bullets:
+          - Added dynamic re-aggregation of totals and subtotals to the PivotTable component when cells are edited, with unit tests, demos and documentation.
 
-- title: Academic Interests
-  type: nested_list
-  contents:
-    - title: Topic 1.
-      items:
-        - Description 1.
-        - Description 2.
-    - title: Topic 2.
-      items:
-        - Description 1.
-        - Description 2.
+  - title: Teaching
+    type: entries
+    items:
+      - when: Spring 2023
+        title: Teaching Assistant, CS100 Introduction to Programming
+        org: ShanghaiTech University
+        bullets:
+          - Held weekly office hours on C/C++ and graded assignments, quizzes and exams.
 
-- title: Other Interests
-  type: list
-  contents:
-    - <u>Hobbies:</u> Hobby 1, Hobby 2, etc.
+  - title: Honors &amp; Activities
+    type: entries
+    items:
+      - when: 2022
+        title: Third Prize, Head of Shanghai River Regatta
+        org: ShanghaiTech University Rowing Team
+
+  - title: Skills
+    type: skills
+    items:
+      - name: Languages
+        tags: [Python, TypeScript, JavaScript, Java, SQL, R, MATLAB, Shell]
+      - name: ML &amp; Data
+        tags: [PyTorch, TensorFlow, NumPy, Pandas, Matplotlib]
+      - name: Tools
+        tags: [Docker, AWS, Linux, Git, PostgreSQL, MySQL, MongoDB]

@@ -6,7 +6,7 @@ subtitle:
 
 profile:
   align: right
-  image: selfie.png
+  image: profile.png
   image_circular: false # crops the image to make it circular
   more_info:
 
@@ -19,14 +19,8 @@ announcements:
   limit: 5 # leave blank to include all the news in the `_news` folder
 ---
 
-Hi! It's Yifan. I'm currently a Ph.D. student in Computer Science and Engineering at the University of Notre Dame, advised by [Prof. Danny Z. Chen](https://engineering.nd.edu/faculty/danny-chen/). My research focuses on `Biomedical Imaging`.
+Hi, I'm Yifan. I'm a **Ph.D. student in Computer Science and Engineering at the University of Notre Dame**, advised by [Prof. Danny Z. Chen](https://engineering.nd.edu/faculty/danny-chen/). My research focuses on <span class="ax-hl">biomedical imaging</span> and <span class="ax-hl">multimodal AI</span>.
 
-Before joining Notre Dame, I received my Master of Science (M.S.) degree in Information Management at the University of Illinois Urbana-Champaign, where I worked under the guidance of [Prof. James M. Rehg](https://rehg.org/) and [Prof. Haohan Wang](https://haohanwang.github.io/). My research journey began during my undergraduate studies at ShanghaiTech University, where I earned a B.Eng. in Computer Science. There, I had the opportunity to work in the AMNR Lab with [Prof. Song Liu](https://sist.shanghaitech.edu.cn/liusong_en/main.htm).
+Before Notre Dame, I earned my M.S. in Information Management at the **University of Illinois Urbana-Champaign**, where I worked with [Prof. James M. Rehg](https://rehg.org/) and [Prof. Haohan Wang](https://haohanwang.github.io/) on LLM and VLM reasoning. My research journey began at **ShanghaiTech University** (B.Eng. in Computer Science) in the AMNR Lab with [Prof. Song Liu](https://sist.shanghaitech.edu.cn/liusong_en/main.htm), reconstructing the nanoscale world under a scanning electron microscope.
 
-Besides, I'm keen on [rowing](https://yfxu.org/assets/img/rowing.png) and was a member of the university rowing team. Our team won the third prize in the 2022 Head of Shanghai River Regatta.
-
-<!-- Write your biography here. Tell the world about yourself. Link to your favorite [subreddit](http://reddit.com). You can put a picture in, too. The code is already in, just name your picture `prof_pic.jpg` and put it in the `img/` folder.
-
-Put your address / P.O. box / other info right below your picture. You can also disable any of these elements by editing `profile` property of the YAML header of your `_pages/about.md`. Edit `_bibliography/papers.bib` and Jekyll will render your [publications page](/al-folio/publications/) automatically.
-
-Link to your social media connections, too. This theme is set up to use [Font Awesome icons](https://fontawesome.com/) and [Academicons](https://jpswalsh.github.io/academicons/), like the ones below. Add your Facebook, Twitter, LinkedIn, Google Scholar, or just disable all of them. -->
+Outside the lab, I row. I was on the university rowing team, and we took [third prize](/assets/img/rowing.png) at the 2022 Head of Shanghai River Regatta.

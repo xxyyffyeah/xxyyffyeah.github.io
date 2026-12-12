@@ -1,80 +1,285 @@
 ---
 layout: default
 ---
-<div class="post">
-  <header class="post-header">
-    <h1 class="post-title">
-      {% if site.title == 'blank' %}
-        <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
-        {{ site.last_name }}
-      {% else %}
-        {{ site.title }}
-      {% endif %}
-    </h1>
-    <p class="desc">{{ page.subtitle }}</p>
-  </header>
+{% assign home = site.data.home %}
+{% assign photo_base = page.profile.image | remove: '.jpg' | remove: '.jpeg' | remove: '.png' | prepend: '/assets/img/' %}
 
-  <article>
-    {% if page.profile %}
-      <div class="profile float-{% if page.profile.align == 'left' %}left{% else %}right{% endif %}">
-        {% if page.profile.image %}
-          {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
-          {% if page.profile.image_circular %}
-            {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
-          {% else %}
-            {% assign profile_image_class = 'img-fluid z-depth-1
-      rounded' %}
+<div class="ax-home">
+  <!-- ============================== HERO ============================== -->
+  <section class="ax-hero ax-bleed" id="top">
+    <div class="ax-aurora" aria-hidden="true">
+      <span class="ax-blob ax-blob-1"></span>
+      <span class="ax-blob ax-blob-2"></span>
+      <span class="ax-blob ax-blob-3"></span>
+    </div>
+
+    <div class="ax-wrap ax-hero-inner">
+      <div class="ax-hero-text">
+        <p class="ax-eyebrow ax-reveal">{{ home.hero.eyebrow }}</p>
+        <h1 class="ax-hero-title ax-reveal" style="--d: 80ms">{{ home.hero.headline }}</h1>
+        <p class="ax-hero-rotator ax-reveal" style="--d: 160ms">
+          Working on
+          <span class="ax-typed-wrap">
+            <span class="ax-gradient-text ax-typed" data-words="{{ home.hero.rotating | jsonify | escape }}">
+              {{- home.hero.rotating[0] -}}
+            </span>
+            <span class="ax-caret" aria-hidden="true"></span>
+          </span>
+        </p>
+        <p class="ax-hero-tagline ax-reveal" style="--d: 240ms">{{ home.hero.tagline }}</p>
+
+        <div class="ax-hero-cta ax-reveal" style="--d: 320ms">
+          <a class="ax-btn ax-btn-primary" href="{{ '/publications/' | relative_url }}">Read my papers</a>
+          <a class="ax-btn ax-btn-ghost" href="{{ '/cv/' | relative_url }}">View CV</a>
+        </div>
+
+        <div class="ax-hero-meta ax-reveal" style="--d: 400ms">
+          <span class="ax-chip"><i class="ti ti-map-pin"></i> {{ home.hero.location }}</span>
+          <span class="ax-chip ax-clock" data-tz="{{ home.hero.timezone }}"
+            ><i class="ti ti-clock"></i> <span class="ax-clock-time">--:--</span></span
+          >
+          {% if page.social %}
+            <span class="ax-hero-social">{% include social.liquid %}</span>
           {% endif %}
-          {% capture sizes %}(min-width: {{ site.max_width }}) {{ site.max_width | minus: 30 | times: 0.3}}px, (min-width: 576px)
-      30vw, 95vw"{% endcapture %}
-          {%
-            include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=page.profile.image
-            cache_bust=true
-          %}
-        {% endif %}
-        {% if page.profile.more_info %}
-          <div class="more-info">{{ page.profile.more_info }}</div>
-        {% endif %}
+        </div>
       </div>
-    {% endif %}
 
-    <div class="clearfix">{{ content }}</div>
-
-    <!-- News -->
-    {% if page.announcements and page.announcements.enabled %}
-      <h2>
-        <a href="{{ '/news/' | relative_url }}" style="color: inherit">news</a>
-      </h2>
-      {% include news.liquid limit=true %}
-    {% endif %}
-
-    <!-- Latest posts -->
-    {% if page.latest_posts and page.latest_posts.enabled %}
-      <h2>
-        <a href="{{ '/blog/' | relative_url }}" style="color: inherit">latest posts</a>
-      </h2>
-      {% include latest_posts.liquid %}
-    {% endif %}
-
-    <!-- Selected papers -->
-    {% if page.selected_papers %}
-      <h2>
-        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">selected publications</a>
-      </h2>
-      {% include selected_papers.liquid %}
-    {% endif %}
-
-    <!-- Social -->
-    {% if page.social %}
-      <div class="social">
-        <div class="contact-icons">{% include social.liquid %}</div>
-
-        <div class="contact-note">{{ site.contact_note }}</div>
+      <div class="ax-hero-photo ax-reveal" style="--d: 200ms">
+        <div class="ax-tilt" data-tilt>
+          <picture>
+            <source
+              srcset="{% for i in site.imagemagick.widths %}{{ photo_base | relative_url }}-{{ i }}.webp {{ i }}w,{% endfor %}"
+              sizes="(min-width: 992px) 420px, 80vw"
+              type="image/webp"
+            >
+            <img
+              src="{{ page.profile.image | prepend: '/assets/img/' | relative_url | bust_file_cache }}"
+              alt="Portrait of {{ site.first_name }} {{ site.last_name }}"
+              width="1254"
+              height="1254"
+              loading="eager"
+              fetchpriority="high"
+            >
+          </picture>
+          <span class="ax-glare" aria-hidden="true"></span>
+        </div>
+        <div class="ax-badge-float ax-badge-a"><i class="ti ti-microscope"></i> Biomedical Imaging</div>
+        <div class="ax-badge-float ax-badge-b"><i class="ti ti-brain"></i> Multimodal AI</div>
       </div>
-    {% endif %}
+    </div>
 
-    {% if site.newsletter and site.newsletter.enabled and site.footer_fixed %}
-      {% include newsletter.liquid center=true %}
-    {% endif %}
-  </article>
+    <a class="ax-scroll-hint" href="#about" aria-label="Scroll to about">
+      <span></span>
+    </a>
+  </section>
+
+  <!-- ============================== ABOUT ============================== -->
+  <section class="ax-section" id="about">
+    <div class="ax-wrap ax-narrow">
+      <p class="ax-eyebrow ax-reveal">About</p>
+      <div class="ax-bio ax-reveal">{{ content }}</div>
+    </div>
+  </section>
+
+  <!-- ============================== STATS ============================== -->
+  {% if home.stats %}
+    <section class="ax-section ax-section-tight">
+      <div class="ax-wrap">
+        <div class="ax-stats">
+          {% for s in home.stats %}
+            <div class="ax-stat ax-reveal" style="--d: {{ forloop.index0 | times: 80 }}ms">
+              <div class="ax-stat-num">
+                {%- if s.papers_count -%}
+                  {%- capture n -%}{% bibliography_count %}{%- endcapture -%}
+                  {%- assign n = n | strip -%}
+                {%- else -%}
+                  {%- assign n = s.value -%}
+                {%- endif -%}
+                <span
+                  {% unless s.plain %}
+                    class="ax-count" data-to="{{ n }}"
+                  {% endunless %}
+                >
+                  {{- n -}}
+                </span>
+                {{- s.suffix }}
+              </div>
+              <div class="ax-stat-label">{{ s.label }}</div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+  {% endif %}
+
+  <!-- ============================== RESEARCH ============================== -->
+  <section class="ax-section ax-section-alt ax-bleed" id="research">
+    <div class="ax-wrap">
+      <div class="ax-section-head ax-reveal">
+        <p class="ax-eyebrow">Research</p>
+        <h2 class="ax-h2">What I work on.</h2>
+      </div>
+      <div class="ax-bento">
+        {% for r in home.research %}
+          <article
+            class="ax-tile ax-spot ax-accent-{{ r.accent }} {% if r.size == 'wide' %}ax-tile-wide{% endif %} ax-reveal"
+            style="--d: {{ forloop.index0 | times: 70 }}ms"
+          >
+            <div class="ax-tile-icon"><i class="ti {{ r.icon }}"></i></div>
+            <p class="ax-tile-kicker">{{ r.kicker }}</p>
+            <h3 class="ax-tile-title">{{ r.title }}</h3>
+            <p class="ax-tile-text">{{ r.text }}</p>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== SELECTED PAPERS ============================== -->
+  {% if page.selected_papers %}
+    <section class="ax-section" id="papers">
+      <div class="ax-wrap">
+        <div class="ax-section-head ax-reveal">
+          <p class="ax-eyebrow">Selected publications</p>
+          <h2 class="ax-h2">Latest work.</h2>
+          <a class="ax-link" href="{{ '/publications/' | relative_url }}">All publications <i class="ti ti-chevron-right"></i></a>
+        </div>
+        <div class="ax-pubs ax-reveal">
+          {% include selected_papers.liquid %}
+        </div>
+      </div>
+    </section>
+  {% endif %}
+
+  <!-- ============================== JOURNEY ============================== -->
+  {% if home.journey %}
+    <section class="ax-section ax-section-alt ax-bleed" id="journey">
+      <div class="ax-wrap">
+        <div class="ax-section-head ax-reveal">
+          <p class="ax-eyebrow">Journey</p>
+          <h2 class="ax-h2">Shanghai → Urbana → Notre Dame.</h2>
+        </div>
+      </div>
+      <div class="ax-carousel" data-carousel>
+        <div class="ax-carousel-track" tabindex="0" aria-label="Education and experience">
+          {% for j in home.journey %}
+            <article class="ax-jcard ax-reveal" style="--card: {{ j.color }}; --card-accent: {{ j.accent }}; --d: {{ forloop.index0 | times: 80 }}ms">
+              <p class="ax-jcard-years">{{ j.years }}</p>
+              <h3 class="ax-jcard-place">{{ j.place }}</h3>
+              <p class="ax-jcard-role">{{ j.role }}</p>
+              <p class="ax-jcard-detail">{{ j.detail }}</p>
+              <span class="ax-jcard-index">0{{ forloop.index }}</span>
+            </article>
+          {% endfor %}
+        </div>
+        <div class="ax-wrap ax-carousel-nav">
+          <button class="ax-round-btn" data-carousel-prev aria-label="Previous"><i class="ti ti-chevron-left"></i></button>
+          <button class="ax-round-btn" data-carousel-next aria-label="Next"><i class="ti ti-chevron-right"></i></button>
+        </div>
+      </div>
+    </section>
+  {% endif %}
+
+  <!-- ============================== NEWS ============================== -->
+  {% if page.announcements and page.announcements.enabled %}
+    <section class="ax-section" id="news">
+      <div class="ax-wrap ax-narrow">
+        <div class="ax-section-head ax-reveal">
+          <p class="ax-eyebrow">News</p>
+          <h2 class="ax-h2">What's new.</h2>
+          <a class="ax-link" href="{{ '/news/' | relative_url }}">All news <i class="ti ti-chevron-right"></i></a>
+        </div>
+        <ol class="ax-news">
+          {% assign news = site.news | sort: 'date' | reverse %}
+          {% for item in news limit: page.announcements.limit %}
+            <li class="ax-news-item ax-reveal" style="--d: {{ forloop.index0 | times: 60 }}ms">
+              <time datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: '%b %Y' }}</time>
+              <div class="ax-news-body">
+                {% if item.inline %}
+                  {{ item.content | remove: '<p>' | remove: '</p>' | emojify }}
+                {% else %}
+                  <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
+                {% endif %}
+              </div>
+            </li>
+          {% endfor %}
+        </ol>
+      </div>
+    </section>
+  {% endif %}
+
+  <!-- ============================== BEYOND ============================== -->
+  {% if home.beyond %}
+    <section class="ax-section ax-section-alt ax-bleed" id="beyond">
+      <div class="ax-wrap">
+        <div class="ax-section-head ax-reveal">
+          <p class="ax-eyebrow">Beyond research</p>
+          <h2 class="ax-h2">Outside the lab.</h2>
+        </div>
+        <div class="ax-beyond">
+          {% for b in home.beyond %}
+            {% if b.link contains '://' %}
+              {% assign b_href = b.link %}
+            {% else %}
+              {% assign b_href = b.link | relative_url %}
+            {% endif %}
+            <a
+              class="ax-bcard ax-spot {% if b.image %}ax-bcard-photo{% endif %} ax-reveal"
+              href="{{ b_href }}"
+              style="--d: {{ forloop.index0 | times: 80 }}ms"
+            >
+              {% if b.image %}
+                {% assign b_img = b.image | remove: '.jpg' | remove: '.jpeg' | remove: '.png' | prepend: '/assets/img/' %}
+                <picture class="ax-bcard-bg">
+                  <source srcset="{{ b_img | relative_url }}-800.webp" type="image/webp">
+                  <img src="{{ b.image | prepend: '/assets/img/' | relative_url }}" alt="{{ b.title }}" loading="lazy">
+                </picture>
+              {% else %}
+                <span class="ax-bcard-icon"><i class="ti {{ b.icon }}"></i></span>
+              {% endif %}
+              <span class="ax-bcard-body">
+                <span class="ax-tile-kicker">{{ b.kicker }}</span>
+                <span class="ax-bcard-title">{{ b.title }}</span>
+                <span class="ax-bcard-text">{{ b.text }}</span>
+                <span class="ax-bcard-link">
+                  {{- b.link_text }}
+                  <i class="ti ti-chevron-right"></i
+                ></span>
+              </span>
+            </a>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+  {% endif %}
+
+  <!-- ============================== CONTACT ============================== -->
+  <section class="ax-section ax-contact" id="contact">
+    <div class="ax-wrap ax-narrow ax-center">
+      <p class="ax-eyebrow ax-reveal">Contact</p>
+      <h2 class="ax-display ax-reveal">Say <span class="ax-gradient-text">hello</span>.</h2>
+      <p class="ax-lead ax-reveal">{{ site.contact_note }}</p>
+      {% if site.data.socials.email %}
+        <div class="ax-reveal">
+          {% assign enc_email = site.data.socials.email | encode_email %}
+          <div class="ax-email">
+            <a class="ax-email-link" href="mailto:{{ enc_email }}">
+              <i class="ti ti-mail"></i>
+              <span class="ax-email-text" data-email="{{ enc_email }}">Email me</span>
+            </a>
+            <button class="ax-email-copy" type="button" data-copy="{{ enc_email }}" aria-label="Copy email address">
+              <i class="ti ti-copy"></i><span>Copy</span>
+            </button>
+          </div>
+        </div>
+      {% endif %}
+      {% if page.social %}
+        <div class="ax-contact-social social ax-reveal">
+          <div class="contact-icons">{% include social.liquid %}</div>
+        </div>
+      {% endif %}
+    </div>
+  </section>
 </div>
+
+<div class="ax-toast" role="status" aria-live="polite"></div>

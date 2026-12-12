@@ -1,0 +1,62 @@
+---
+layout: page
+permalink: /cv/
+title: CV
+nav: true
+nav_order: 5
+description: Education, research, publications and experience.
+---
+
+{% assign cv = site.data.cv %}
+
+<div class="ax-cv-actions">
+  <a class="ax-btn ax-btn-primary" href="{{ cv.pdf | prepend: '/assets/pdf/' | relative_url }}" target="_blank" rel="noopener">
+    <i class="ti ti-download"></i> Download PDF
+  </a>
+  <a class="ax-btn ax-btn-ghost" href="{{ '/publications/' | relative_url }}">Publications</a>
+</div>
+
+{% for section in cv.sections %}
+
+<section class="ax-cv-section ax-reveal">
+  <h2>{{ section.title }}</h2>
+
+  {% case section.type %} {% when 'entries' %}
+  <ol class="ax-cv-list">
+    {% for item in section.items %}
+    <li class="ax-cv-item">
+      <div class="ax-cv-when">{{ item.when }}</div>
+      <div>
+        <p class="ax-cv-title">{{ item.title }}</p>
+        {% if item.org %}
+        <p class="ax-cv-org">{{ item.org }}</p>
+        {% endif %} {% if item.bullets %}
+        <ul>
+          {% for b in item.bullets %}
+          <li>{{ b }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+
+  {% when 'text' %}
+  <p class="ax-lead">{{ section.text }}</p>
+
+  {% when 'publications' %}
+  <div class="publications">{% bibliography --group_by none %}</div>
+
+  {% when 'skills' %}
+  <div class="ax-cv-skills">
+    {% for s in section.items %}
+    <div class="ax-cv-skill-row">
+      <div class="ax-cv-skill-name">{{ s.name }}</div>
+      <div class="ax-cv-tags">{% for t in s.tags %}<span>{{ t }}</span>{% endfor %}</div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endcase %}
+</section>
+{% endfor %}
