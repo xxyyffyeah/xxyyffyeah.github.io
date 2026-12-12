@@ -61,6 +61,12 @@ ninja.data = [{
           section: "News",},{id: "news-joined-prof-danny-z-chen-s-lab-at-the-university-of-notre-dame-and-started-my-ph-d-journey",
           title: 'Joined Prof. Danny Z. Chen’s lab at the University of Notre Dame and...',
           description: "",
+          section: "News",},{id: "news-our-paper-steve-stabilizing-textual-gradient-based-prompt-optimization-via-error-driven-refinement-and-regularized-verification-was-accepted-to-findings-of-ijcnlp-aacl-2026",
+          title: 'Our paper STEVE: Stabilizing Textual Gradient-Based Prompt Optimization via Error-Driven Refinement and Regularized...',
+          description: "",
+          section: "News",},{id: "news-our-paper-toward-cognitive-supersensing-in-multimodal-large-language-models-was-accepted-to-neurips-2026",
+          title: 'Our paper Toward Cognitive Supersensing in Multimodal Large Language Models was accepted to...',
+          description: "",
           section: "News",},{
         id: 'social-email',
         title: 'email',
