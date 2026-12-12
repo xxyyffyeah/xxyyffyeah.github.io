@@ -32,7 +32,7 @@ ninja.data = [{
           },
         },{id: "nav-teaching",
           title: "teaching",
-          description: "TA experiences",
+          description: "Teaching assistant experience.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/teaching/";
