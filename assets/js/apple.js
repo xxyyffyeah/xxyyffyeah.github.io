@@ -1,5 +1,5 @@
 // Apple-inspired interactions: scroll reveal, typed hero, counters, tilt,
-// cursor spotlight, carousel, live clock, copy email, publication filters.
+// cursor spotlight, live clock, copy email, publication filters.
 (function () {
   "use strict";
 
@@ -204,45 +204,6 @@
     });
   }
 
-  /* ---------- Carousel ---------- */
-  function initCarousel() {
-    $all("[data-carousel]").forEach(function (wrap) {
-      var track = wrap.querySelector(".ax-carousel-track");
-      var prev = wrap.querySelector("[data-carousel-prev]");
-      var next = wrap.querySelector("[data-carousel-next]");
-      if (!track) return;
-      function stepSize() {
-        var card = track.firstElementChild;
-        return card ? card.getBoundingClientRect().width + 20 : 320;
-      }
-      function update() {
-        var max = track.scrollWidth - track.clientWidth - 2;
-        if (prev) prev.disabled = track.scrollLeft <= 2;
-        if (next) next.disabled = track.scrollLeft >= max;
-      }
-      if (prev)
-        prev.addEventListener("click", function () {
-          track.scrollBy({ left: -stepSize(), behavior: reduceMotion ? "auto" : "smooth" });
-        });
-      if (next)
-        next.addEventListener("click", function () {
-          track.scrollBy({ left: stepSize(), behavior: reduceMotion ? "auto" : "smooth" });
-        });
-      track.addEventListener("keydown", function (e) {
-        if (e.key === "ArrowRight") {
-          e.preventDefault();
-          track.scrollBy({ left: stepSize() });
-        } else if (e.key === "ArrowLeft") {
-          e.preventDefault();
-          track.scrollBy({ left: -stepSize() });
-        }
-      });
-      track.addEventListener("scroll", update, { passive: true });
-      window.addEventListener("resize", update);
-      update();
-    });
-  }
-
   /* ---------- Live local clock ---------- */
   function initClock() {
     var el = doc.querySelector(".ax-clock");
@@ -389,7 +350,6 @@
     initCounters();
     initHero();
     initSpotlight();
-    initCarousel();
     initClock();
     initEmail();
     initPubFilter();

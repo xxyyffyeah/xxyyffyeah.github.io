@@ -151,35 +151,6 @@ layout: default
     </section>
   {% endif %}
 
-  <!-- ============================== JOURNEY ============================== -->
-  {% if home.journey %}
-    <section class="ax-section ax-section-alt ax-bleed" id="journey">
-      <div class="ax-wrap">
-        <div class="ax-section-head ax-reveal">
-          <p class="ax-eyebrow">Journey</p>
-          <h2 class="ax-h2">Shanghai → Urbana → Notre Dame.</h2>
-        </div>
-      </div>
-      <div class="ax-carousel" data-carousel>
-        <div class="ax-carousel-track" tabindex="0" aria-label="Education and experience">
-          {% for j in home.journey %}
-            <article class="ax-jcard ax-reveal" style="--card: {{ j.color }}; --card-accent: {{ j.accent }}; --d: {{ forloop.index0 | times: 80 }}ms">
-              <p class="ax-jcard-years">{{ j.years }}</p>
-              <h3 class="ax-jcard-place">{{ j.place }}</h3>
-              <p class="ax-jcard-role">{{ j.role }}</p>
-              <p class="ax-jcard-detail">{{ j.detail }}</p>
-              <span class="ax-jcard-index">0{{ forloop.index }}</span>
-            </article>
-          {% endfor %}
-        </div>
-        <div class="ax-wrap ax-carousel-nav">
-          <button class="ax-round-btn" data-carousel-prev aria-label="Previous"><i class="ti ti-chevron-left"></i></button>
-          <button class="ax-round-btn" data-carousel-next aria-label="Next"><i class="ti ti-chevron-right"></i></button>
-        </div>
-      </div>
-    </section>
-  {% endif %}
-
   <!-- ============================== NEWS ============================== -->
   {% if page.announcements and page.announcements.enabled %}
     <section class="ax-section" id="news">

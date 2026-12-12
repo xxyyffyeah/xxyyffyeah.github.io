@@ -32,10 +32,8 @@ $ax-wrap: 1040px;
   --ax-glass: rgba(255, 255, 255, 0.7);
   --ax-glass-line: rgba(255, 255, 255, 0.6);
   // white-with-alpha text lives in variables: the minifier mangles plain rgba() white
-  --ax-w-92: rgba(255, 255, 255, 0.92);
   --ax-w-82: rgba(255, 255, 255, 0.82);
   --ax-w-70: rgba(255, 255, 255, 0.7);
-  --ax-w-14: rgba(255, 255, 255, 0.14);
 
   // re-point the theme's own variables so every page follows the palette
   --global-bg-color: var(--ax-bg);
@@ -461,37 +459,6 @@ footer.fixed-bottom {
   border: 1px solid var(--ax-line);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
-}
-
-.ax-round-btn {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 20px;
-  color: var(--ax-text);
-  background: rgba(128, 128, 128, 0.16);
-  cursor: pointer;
-  transition:
-    background-color 0.2s $ax-ease,
-    opacity 0.2s $ax-ease,
-    transform 0.2s $ax-ease;
-
-  &:hover {
-    background: rgba(128, 128, 128, 0.26);
-  }
-
-  &:active {
-    transform: scale(0.94);
-  }
-
-  &[disabled] {
-    opacity: 0.35;
-    cursor: default;
-  }
 }
 
 .ax-hl {
@@ -1255,124 +1222,6 @@ html[data-theme="dark"] .publications ol.bibliography li .links a.btn {
   margin: 0;
 }
 
-/* --- Journey carousel --- */
-.ax-carousel {
-  position: relative;
-}
-
-.ax-carousel-track {
-  display: flex;
-  gap: 20px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  scrollbar-width: none;
-  padding: 8px max(24px, calc((100vw - #{$ax-wrap}) / 2 + 24px)) 32px;
-  scroll-padding: 0 max(24px, calc((100vw - #{$ax-wrap}) / 2 + 24px));
-  outline: none;
-
-  &::-webkit-scrollbar {
-    display: none;
-  }
-}
-
-.ax-jcard {
-  --card: #1d1d1f;
-  --card-accent: #2997ff;
-  flex: 0 0 auto;
-  width: min(340px, 82vw);
-  min-height: 440px;
-  scroll-snap-align: start;
-  position: relative;
-  overflow: hidden;
-  border-radius: 28px;
-  padding: 36px 32px;
-  color: #fff;
-  background: var(--card);
-  display: flex;
-  flex-direction: column;
-  box-shadow: var(--ax-shadow);
-  transition:
-    transform 0.5s $ax-ease-out,
-    box-shadow 0.5s $ax-ease-out;
-
-  &::before {
-    content: "";
-    position: absolute;
-    width: 320px;
-    height: 320px;
-    right: -120px;
-    bottom: -120px;
-    border-radius: 50%;
-    background: radial-gradient(circle, var(--card-accent), transparent 70%);
-    opacity: 0.55;
-    filter: blur(10px);
-    transition:
-      transform 0.8s $ax-ease-out,
-      opacity 0.5s $ax-ease;
-  }
-
-  &:hover {
-    transform: translateY(-6px) scale(1.01);
-    box-shadow: var(--ax-shadow-hover);
-
-    &::before {
-      transform: scale(1.25) translate(-20px, -20px);
-      opacity: 0.75;
-    }
-  }
-
-  > * {
-    position: relative;
-  }
-}
-
-.ax-jcard-years {
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: var(--card-accent);
-  margin: 0 0 14px;
-}
-
-.ax-jcard-place {
-  color: #fff;
-  font-size: 30px;
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-  margin: 0 0 10px;
-}
-
-.ax-jcard-role {
-  font-size: 17px;
-  font-weight: 500;
-  color: var(--ax-w-92);
-  margin: 0 0 16px;
-}
-
-.ax-jcard-detail {
-  font-size: 15px;
-  line-height: 1.47;
-  color: var(--ax-w-70);
-  margin: 0;
-}
-
-.ax-jcard-index {
-  margin-top: auto;
-  font-size: 64px;
-  font-weight: 700;
-  letter-spacing: -0.05em;
-  line-height: 1;
-  color: var(--ax-w-14);
-}
-
-.ax-carousel-nav {
-  display: flex;
-  justify-content: flex-end;
-  gap: 12px;
-}
-
 /* --- News --- */
 .ax-news {
   list-style: none;
@@ -1933,8 +1782,7 @@ html[data-theme="dark"] .ax-bcard:nth-child(3) .ax-bcard-icon {
 
   .ax-tilt,
   .ax-tile,
-  .ax-bcard,
-  .ax-jcard {
+  .ax-bcard {
     transition: none;
   }
 }

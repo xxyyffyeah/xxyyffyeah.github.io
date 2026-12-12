@@ -1,6 +1,6 @@
 # -----------------------------------------------------------------------------
 # Content for the Apple-style home page (_layouts/about.liquid).
-# Edit this file to change the hero, research tiles, journey and "beyond" cards.
+# Edit this file to change the hero, stats, research tiles and "beyond" cards.
 # -----------------------------------------------------------------------------
 
 hero:
@@ -64,32 +64,6 @@ research:
     text: >
       NanoNeRF reconstructs nanoscale objects in 360° under a scanning electron
       microscope with a parallel-projection NeRF, raising average PSNR from 22.3 to 28.1.
-
-journey:
-  - years: 2020 — 2024
-    place: ShanghaiTech University
-    role: B.Eng. in Computer Science
-    detail: AMNR Lab with Prof. Song Liu, CS100 teaching assistant, and the university rowing team.
-    color: "#7a1f2b"
-    accent: "#ffb4a2"
-  - years: 2023 — 2024
-    place: Tektronix, Inc.
-    role: Digital Transformation Intern
-    detail: Built supplier-management apps and finance automation pipelines in Shanghai.
-    color: "#1d1d1f"
-    accent: "#2997ff"
-  - years: 2024 — 2026
-    place: University of Illinois Urbana-Champaign
-    role: M.S. in Information Management
-    detail: Research with Prof. James M. Rehg and Prof. Haohan Wang on LLM and VLM reasoning.
-    color: "#13294b"
-    accent: "#ff5f05"
-  - years: 2026 — Now
-    place: University of Notre Dame
-    role: Ph.D. in Computer Science &amp; Engineering
-    detail: Advised by Prof. Danny Z. Chen. Biomedical imaging.
-    color: "#0c2340"
-    accent: "#c99700"
 
 beyond:
   - title: Rowing
