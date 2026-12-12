@@ -9,416 +9,413 @@ nav_order: 7
 
 <style>
 /* ============================================================
-   Poker RFI tool — tuned to match the site's academic palette.
-   All chrome derives from --global-* variables, with a small
-   set of action colors layered on top via local custom props.
+   Poker RFI tool, styled to match the site's Apple-inspired
+   design layer (_sass/_apple.scss): --ax-* tokens, rounded
+   cards, system type. Action colours are local custom props.
    ============================================================ */
 
 .poker-strategy-tool {
-  --pkr-mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Monaco,
-              Consolas, "Liberation Mono", "Courier New", monospace;
-  --pkr-border: var(--global-divider-color);
-  --pkr-text: var(--global-text-color);
-  --pkr-soft: var(--global-text-color-light);
-  --pkr-accent: var(--global-theme-color);
-  --pkr-surface: rgba(0, 0, 0, 0.025);
-  --pkr-fold-bg: rgba(0, 0, 0, 0.045);
-  --pkr-raise: #b71c1c;        /* deep crimson — value raises / 3-bet value */
-  --pkr-bluff: #0076df;        /* site blue   — bluff raises / 3-bet bluff  */
-  --pkr-limp:  #00834a;        /* muted green — SB limps                    */
-  --pkr-call:  #2698ba;        /* site cyan   — defensive calls             */
+  --pkr-raise: #e0302f;
+  --pkr-bluff: #0071e3;
+  --pkr-limp: #248a3d;
+  --pkr-call: #0e7fa3;
+  --pkr-fold-bg: rgba(128, 128, 128, 0.1);
   --pkr-on-color: #ffffff;
+  --pkr-ease: cubic-bezier(0.16, 1, 0.3, 1);
 
-  /* Sized to fit a single laptop viewport without scrolling.
-     The square matrix dominates height, so width is bounded by both
-     a pixel cap and a viewport-height fraction (after subtracting the
-     ~310px taken by intro + controls + legend + help). */
-  max-width: clamp(280px, calc(100vh - 310px), 520px);
-  margin: 0 auto;
-  padding: 0;
-  font-feature-settings: "tnum" 1, "ss01" 1;
+  display: grid;
+  grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+  grid-template-areas:
+    "controls board"
+    "legend   board"
+    "help     board";
+  grid-template-rows: auto auto 1fr;
+  gap: 20px 28px;
+  align-items: start;
+  margin: 8px 0 24px;
+  font-variant-numeric: tabular-nums;
 }
 
 html[data-theme="dark"] .poker-strategy-tool {
-  --pkr-surface: rgba(255, 255, 255, 0.04);
-  --pkr-fold-bg: rgba(255, 255, 255, 0.05);
-  --pkr-raise: #e95757;
-  --pkr-bluff: #4ba8e6;
-  --pkr-limp:  #2bb673;
-  --pkr-call:  #5cc4d6;
+  --pkr-raise: #ff453a;
+  --pkr-bluff: #0a84ff;
+  --pkr-limp: #30a14e;
+  --pkr-call: #1597c0;
+  --pkr-fold-bg: rgba(255, 255, 255, 0.07);
 }
 
-/* ---------- Intro ---------- */
+.pkr-card {
+  background: var(--ax-bg-alt);
+  border-radius: 24px;
+  padding: 24px;
+}
+
+.pkr-controls { grid-area: controls; display: grid; gap: 22px; }
+.pkr-board { grid-area: board; background: var(--ax-card); box-shadow: var(--ax-shadow); border-radius: 28px; padding: 20px; }
+.pkr-legend-card { grid-area: legend; }
+.pkr-help { grid-area: help; }
+
 .pkr-intro {
-  text-align: center;
-  color: var(--pkr-soft);
-  font-size: 0.85rem;
-  line-height: 1.5;
-  letter-spacing: 0.01em;
-  margin: 0 auto 0.9rem;
-  max-width: 520px;
-}
-
-/* ---------- Control panel ---------- */
-.pkr-controls {
-  display: grid;
-  gap: 0.7rem;
-  padding: 0.85rem 1rem;
-  margin-bottom: 0.85rem;
-  background: var(--pkr-surface);
-  border: 1px solid var(--pkr-border);
-  border-radius: 4px;
-}
-
-.pkr-row {
-  display: grid;
-  grid-template-columns: 70px 1fr;
-  align-items: center;
-  gap: 0.85rem;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.47;
+  color: var(--ax-text-2);
 }
 
 .pkr-label {
-  font-family: var(--pkr-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--pkr-soft);
+  display: block;
+  margin-bottom: 10px;
+  font-size: 13px;
   font-weight: 600;
+  color: var(--ax-text-3);
 }
 
-/* Hero navigator */
+/* ---------- Seat navigator ---------- */
 .pkr-hero {
   display: flex;
   align-items: center;
-  justify-content: stretch;
-  gap: 0.5rem;
+  gap: 12px;
+  touch-action: pan-y;
 }
 
 .pkr-hero-display {
   flex: 1;
   text-align: center;
   user-select: none;
+  min-width: 0;
 }
 
 .pkr-hero-position {
-  font-family: var(--pkr-mono);
-  font-size: 1.15rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  color: var(--pkr-text);
-  line-height: 1.1;
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  color: var(--ax-text);
+}
+
+.pkr-hero-position.is-swap { animation: pkr-swap 0.45s var(--pkr-ease); }
+
+@keyframes pkr-swap {
+  from { opacity: 0; transform: translateY(10px) scale(0.96); }
+  to { opacity: 1; transform: none; }
 }
 
 .pkr-hero-meta {
   display: block;
-  margin-top: 0.15rem;
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--pkr-soft);
-  min-height: 1em;
+  margin-top: 4px;
+  min-height: 1.4em;
+  font-size: 15px;
+  color: var(--ax-text-2);
 }
 
 .pkr-nav-btn {
   flex: 0 0 auto;
-  width: 30px;
-  height: 30px;
+  width: 44px;
+  height: 44px;
   padding: 0;
-  border: 1px solid var(--pkr-border);
-  background: transparent;
-  color: var(--pkr-soft);
-  border-radius: 999px;
-  font-size: 0.7rem;
-  cursor: pointer;
-  transition: border-color 0.15s ease, color 0.15s ease,
-              transform 0.1s ease;
+  border: 0;
+  border-radius: 50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  font-size: 20px;
+  color: var(--ax-text);
+  background: var(--ax-card);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
-.pkr-nav-btn:hover {
-  border-color: var(--pkr-accent);
-  color: var(--pkr-accent);
-}
+.pkr-nav-btn:hover { background: var(--ax-blue); color: #fff; }
+.pkr-nav-btn:active { transform: scale(0.92); }
+.pkr-nav-btn:focus-visible { outline: 2px solid var(--ax-blue); outline-offset: 2px; }
 
-.pkr-nav-btn:active { transform: scale(0.94); }
-
-/* Villain pills */
+/* ---------- Villain chips ---------- */
 .pkr-villains {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  gap: 8px;
 }
 
 .pkr-villain-btn {
-  flex: 1 1 auto;
-  min-width: 48px;
-  padding: 0.32rem 0.5rem;
-  border: 1px solid var(--pkr-border);
-  background: var(--global-bg-color);
-  color: var(--pkr-text);
-  border-radius: 3px;
-  font-family: var(--pkr-mono);
-  font-size: 0.75rem;
+  min-height: 36px;
+  padding: 6px 14px;
+  border: 1px solid var(--ax-line);
+  border-radius: 980px;
+  background: var(--ax-card);
+  color: var(--ax-text);
+  font-family: var(--ax-font);
+  font-size: 14px;
   font-weight: 500;
-  letter-spacing: 0.04em;
   cursor: pointer;
-  transition: border-color 0.15s ease, color 0.15s ease,
-              background 0.15s ease;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
-.pkr-villain-btn:hover {
-  border-color: var(--pkr-accent);
-  color: var(--pkr-accent);
-}
+.pkr-villain-btn:hover { border-color: var(--ax-text-3); }
+.pkr-villain-btn:active { transform: scale(0.95); }
+.pkr-villain-btn:focus-visible { outline: 2px solid var(--ax-blue); outline-offset: 2px; }
 
 .pkr-villain-btn.active {
-  background: var(--pkr-accent);
-  color: var(--global-bg-color);
-  border-color: var(--pkr-accent);
+  background: var(--ax-text);
+  border-color: var(--ax-text);
+  color: var(--ax-bg);
 }
 
-.pkr-villain-btn.none {
-  font-style: italic;
-  color: var(--pkr-soft);
+.pkr-villain-btn.none { color: var(--ax-text-2); }
+.pkr-villain-btn.none.active { color: var(--ax-bg); }
+
+/* ---------- Readout + matrix ---------- */
+.pkr-readout {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  min-height: 44px;
+  padding: 4px 6px 14px;
 }
 
-.pkr-villain-btn.none.active {
-  background: var(--pkr-text);
-  color: var(--global-bg-color);
-  border-color: var(--pkr-text);
-  font-style: normal;
+.pkr-readout-hand {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--ax-text);
+  min-width: 2.6em;
 }
 
-/* ---------- Hand matrix ---------- */
+.pkr-readout-text {
+  font-size: 15px;
+  color: var(--ax-text-2);
+}
+
+.pkr-readout-tag {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 3px;
+  vertical-align: 0;
+}
+
 .hand-matrix {
   display: grid;
-  grid-template-columns: repeat(13, 1fr);
-  gap: 1px;
-  background: var(--pkr-border);
-  border: 1px solid var(--pkr-border);
-  border-radius: 3px;
-  overflow: hidden;
-  margin: 0 auto 0.75rem;
+  grid-template-columns: repeat(13, minmax(0, 1fr));
+  gap: 3px;
+  margin: 0;
 }
 
 .hand-cell {
+  position: relative;
   aspect-ratio: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--pkr-mono);
-  font-size: clamp(0.5rem, 1.05vw, 0.7rem);
-  font-weight: 500;
-  letter-spacing: 0.02em;
+  border-radius: 6px;
+  font-family: var(--ax-font);
+  font-size: clamp(8px, 1vw, 12px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
   user-select: none;
+  cursor: default;
   background: var(--pkr-fold-bg);
-  color: var(--pkr-soft);
-  transition: background-color 0.25s ease, color 0.25s ease;
+  color: var(--ax-text-3);
+  transition:
+    background-color 0.4s ease var(--wave, 0ms),
+    color 0.4s ease var(--wave, 0ms),
+    transform 0.25s var(--pkr-ease),
+    box-shadow 0.25s ease;
 }
 
-.hand-cell.fold {
-  background: var(--pkr-fold-bg);
-  color: var(--pkr-soft);
+.hand-cell:hover {
+  transform: scale(1.22);
+  z-index: 2;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
 }
+
+.hand-cell.fold { background: var(--pkr-fold-bg); color: var(--ax-text-3); }
 
 .hand-cell.raise,
 .hand-cell.raise-value,
-.hand-cell.threebet-value {
-  background: var(--pkr-raise);
-  color: var(--pkr-on-color);
-}
+.hand-cell.threebet-value { background: var(--pkr-raise); color: var(--pkr-on-color); }
 
 .hand-cell.raise-bluff,
-.hand-cell.threebet-bluff {
-  background: var(--pkr-bluff);
-  color: var(--pkr-on-color);
-}
+.hand-cell.threebet-bluff { background: var(--pkr-bluff); color: var(--pkr-on-color); }
 
-.hand-cell.limp {
-  background: var(--pkr-limp);
-  color: var(--pkr-on-color);
-}
+.hand-cell.limp { background: var(--pkr-limp); color: var(--pkr-on-color); }
+.hand-cell.call { background: var(--pkr-call); color: var(--pkr-on-color); }
 
-.hand-cell.call {
-  background: var(--pkr-call);
-  color: var(--pkr-on-color);
-}
-
-/* ---------- Legend ---------- */
-.legend {
+/* ---------- Range breakdown ---------- */
+.pkr-bar {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.1rem;
-  justify-content: center;
-  padding: 0.55rem 0.75rem;
-  border-top: 1px solid var(--pkr-border);
-  border-bottom: 1px solid var(--pkr-border);
-  margin: 0 auto 0.85rem;
+  height: 10px;
+  margin: 2px 0 16px;
+  border-radius: 980px;
+  overflow: hidden;
+  background: var(--pkr-fold-bg);
+}
+
+.pkr-seg {
+  height: 100%;
+  transition: width 0.6s var(--pkr-ease);
+}
+
+.legend {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
 }
 
 .legend-item {
-  display: inline-flex;
+  display: grid;
+  grid-template-columns: 14px 1fr auto;
   align-items: center;
-  gap: 0.4rem;
-  font-family: var(--pkr-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.06em;
-  color: var(--pkr-soft);
-  text-transform: uppercase;
+  gap: 10px;
+  font-size: 15px;
+  color: var(--ax-text);
+}
+
+.legend-pct {
+  font-weight: 600;
+  color: var(--ax-text-2);
 }
 
 .legend-color {
-  width: 10px;
-  height: 10px;
-  border-radius: 2px;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-}
-
-html[data-theme="dark"] .legend-color {
-  border-color: rgba(255, 255, 255, 0.12);
-}
-
-.legend-color--raise,
-.legend-color--threebet-value { background: var(--pkr-raise); }
-.legend-color--threebet-bluff { background: var(--pkr-bluff); }
-.legend-color--limp           { background: var(--pkr-limp); }
-.legend-color--call           { background: var(--pkr-call); }
-.legend-color--fold           { background: var(--pkr-fold-bg); }
-
-/* ---------- Swipe hint ---------- */
-.swipe-hint {
-  text-align: center;
-  color: var(--pkr-soft);
-  font-family: var(--pkr-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  margin-top: 0.6rem;
-}
-
-@media (min-width: 769px) {
-  .swipe-hint { display: none; }
-}
-
-/* ---------- Help ---------- */
-.pkr-help {
-  /* Matches .poker-strategy-tool width so the help block stays
-     visually aligned with the matrix above. */
-  max-width: clamp(280px, calc(100vh - 310px), 520px);
-  margin: 0.85rem auto 0;
-  padding: 0.7rem 0.95rem;
-  background: var(--pkr-surface);
-  border: 1px solid var(--pkr-border);
+  width: 14px;
+  height: 14px;
   border-radius: 4px;
 }
 
+.legend-color--raise,
+.legend-color--threebet-value,
+.pkr-seg--raise,
+.pkr-seg--threebet-value { background: var(--pkr-raise); }
+.legend-color--threebet-bluff,
+.pkr-seg--threebet-bluff { background: var(--pkr-bluff); }
+.legend-color--limp,
+.pkr-seg--limp { background: var(--pkr-limp); }
+.legend-color--call,
+.pkr-seg--call { background: var(--pkr-call); }
+.legend-color--fold { background: var(--pkr-fold-bg); box-shadow: inset 0 0 0 1px var(--ax-line); }
+.pkr-seg--fold { background: transparent; }
+
+/* ---------- Help ---------- */
 .pkr-help-title {
-  margin: 0 0 0.4rem;
-  font-family: var(--pkr-mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--pkr-soft);
+  margin: 0 0 10px;
+  font-size: 13px;
   font-weight: 600;
+  color: var(--ax-text-3);
 }
 
 .pkr-help ul {
   margin: 0;
   padding: 0;
   list-style: none;
+  display: grid;
+  gap: 8px;
 }
 
 .pkr-help li {
-  padding: 0.12rem 0;
-  font-size: 0.78rem;
+  font-size: 15px;
   line-height: 1.45;
-  color: var(--pkr-text);
+  color: var(--ax-text);
 }
 
-.pkr-help li strong {
-  font-weight: 600;
-  margin-right: 0.35rem;
-  color: var(--pkr-text);
-}
+.pkr-help li strong { font-weight: 600; margin-right: 4px; }
 
 .pkr-help small {
   display: block;
-  margin-top: 0.45rem;
-  padding-top: 0.45rem;
-  border-top: 1px dashed var(--pkr-border);
-  font-size: 0.7rem;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--ax-line);
+  font-size: 13px;
   line-height: 1.45;
-  color: var(--pkr-soft);
+  color: var(--ax-text-2);
+}
+
+.swipe-hint {
+  margin-top: -10px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--ax-text-3);
+}
+
+@media (min-width: 769px) {
+  .swipe-hint { display: none; }
 }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 640px) {
-  .pkr-controls {
-    padding: 1rem 1rem;
-    gap: 0.9rem;
+@media (max-width: 860px) {
+  .poker-strategy-tool {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "controls" "board" "legend" "help";
+    grid-template-rows: none;
   }
 
-  .pkr-row {
-    grid-template-columns: 1fr;
-    gap: 0.4rem;
-  }
+  .pkr-board { padding: 12px; border-radius: 22px; }
+  .hand-matrix { gap: 2px; }
+  .hand-cell { border-radius: 4px; font-size: clamp(7px, 2.3vw, 11px); }
+  .hand-cell:hover { transform: none; box-shadow: none; }
+  .pkr-hero-position { font-size: 36px; }
+}
 
-  .pkr-label {
-    text-align: center;
-  }
-
-  .pkr-hero-position { font-size: 1.2rem; }
-
-  .pkr-villain-btn {
-    font-size: 0.78rem;
-    padding: 0.4rem 0.55rem;
-    min-width: 48px;
-  }
-
-  .legend {
-    gap: 0.55rem 1rem;
-    padding: 0.7rem 0.6rem;
-  }
-
-  .legend-item { font-size: 0.68rem; }
-
-  .pkr-help { padding: 1rem 1.1rem; }
-  .pkr-help li { font-size: 0.85rem; }
+@media (prefers-reduced-motion: reduce) {
+  .hand-cell,
+  .pkr-seg { transition: none; }
+  .pkr-hero-position.is-swap { animation: none; }
+  .hand-cell:hover { transform: none; }
 }
 </style>
 
 <div class="poker-strategy-tool">
-  <p class="pkr-intro">
-    Step through your position, then pick a villain to see the defense range. Pick <em>None</em> to see your RFI strategy from that seat.
-  </p>
+  <section class="pkr-card pkr-controls">
+    <p class="pkr-intro">
+      Step through your seat, then pick who raised before you to see your defense. Choose <em>None</em> to see your raise-first-in range.
+    </p>
 
-  <div class="pkr-controls">
     <div class="pkr-row">
-      <span class="pkr-label">Hero</span>
+      <span class="pkr-label">Your seat</span>
       <div class="pkr-hero">
-        <button class="pkr-nav-btn" id="hero-prev" aria-label="Previous position">◀</button>
+        <button class="pkr-nav-btn" id="hero-prev" aria-label="Previous position"><i class="ti ti-chevron-left"></i></button>
         <div class="pkr-hero-display">
           <div class="pkr-hero-position" id="hero-position">UTG</div>
           <span class="pkr-hero-meta" id="hero-meta">&nbsp;</span>
         </div>
-        <button class="pkr-nav-btn" id="hero-next" aria-label="Next position">▶</button>
+        <button class="pkr-nav-btn" id="hero-next" aria-label="Next position"><i class="ti ti-chevron-right"></i></button>
       </div>
     </div>
 
     <div class="pkr-row">
-      <span class="pkr-label">Villain</span>
+      <span class="pkr-label">Facing a raise from</span>
       <div class="pkr-villains" id="villain-buttons"></div>
     </div>
 
-  </div>
+    <div class="swipe-hint">Swipe left or right on the seat to change position</div>
 
-  <div class="swipe-hint">Swipe ← / → to change position</div>
+  </section>
 
-  <div class="hand-matrix" id="hand-matrix"></div>
+  <section class="pkr-board" aria-label="Starting hand matrix">
+    <div class="pkr-readout" id="pkr-readout" aria-live="polite">
+      <span class="pkr-readout-hand" id="pkr-readout-hand">13×13</span>
+      <span class="pkr-readout-text" id="pkr-readout-text">Hover a hand to inspect it</span>
+    </div>
+    <div class="hand-matrix" id="hand-matrix"></div>
+  </section>
 
-  <div class="legend" id="legend"></div>
+  <section class="pkr-card pkr-legend-card">
+    <span class="pkr-label">Range breakdown · share of 1,326 combos</span>
+    <div class="pkr-bar" id="pkr-bar" aria-hidden="true"></div>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <section class="pkr-card pkr-help">
+    <h3 class="pkr-help-title">How to use</h3>
+    <ul>
+      <li><strong>Position:</strong> step with the arrow buttons, the ← → keys, or swipe on mobile.</li>
+      <li><strong>RFI:</strong> select <em>None</em> to see your raise-first-in range from the current seat.</li>
+      <li><strong>Defense:</strong> select any earlier position to see your 3-bet and calling range against their open.</li>
+    </ul>
+    <small>Based on standard preflop charts for 100BB cash. Treat as a default and adjust to opponents, stack depth and game dynamics.</small>
+  </section>
 </div>
 
 <script>
@@ -982,12 +979,130 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 
-<div class="pkr-help">
-  <h3 class="pkr-help-title">How to use</h3>
-  <ul>
-    <li><strong>Position:</strong> step with the ◀ ▶ arrows, the arrow keys, or swipe on mobile.</li>
-    <li><strong>RFI:</strong> select <em>None</em> to see your raise-first-in range from the current seat.</li>
-    <li><strong>Defense:</strong> select any earlier position to see your 3-bet and calling range against their open.</li>
-  </ul>
-  <small>Based on standard preflop charts for 100BB cash. Treat as a default — adjust to opponents, stack depth, and game dynamics.</small>
-</div>
+<script>
+// Presentation layer for the tool above: hover readout, combo-weighted
+// range breakdown, diagonal recolour wave and seat-change animation.
+(function () {
+  var LABEL = {
+    raise: "Raise",
+    "raise-value": "Raise for value",
+    "raise-bluff": "Raise as a bluff",
+    limp: "Limp",
+    "threebet-value": "3-bet for value",
+    "threebet-bluff": "3-bet as a bluff",
+    call: "Call",
+    fold: "Fold",
+  };
+  var GROUP = { "raise-value": "raise", "raise-bluff": "raise" };
+  var TOTAL = 1326;
+
+  function combos(hand) {
+    if (hand.length === 2) return 6;
+    return hand.charAt(2) === "s" ? 4 : 12;
+  }
+  function kind(hand) {
+    if (hand.length === 2) return "pair";
+    return hand.charAt(2) === "s" ? "suited" : "offsuit";
+  }
+  function action(cell) {
+    return cell.classList[1] || "fold";
+  }
+
+  function renderBreakdown() {
+    var tally = {};
+    document.querySelectorAll("#hand-matrix .hand-cell").forEach(function (c) {
+      var a = action(c);
+      var g = GROUP[a] || a;
+      tally[g] = (tally[g] || 0) + combos(c.dataset.hand);
+    });
+    var bar = document.getElementById("pkr-bar");
+    var segs = [];
+    document.querySelectorAll("#legend .legend-item").forEach(function (item) {
+      var sw = item.querySelector(".legend-color");
+      var m = sw && sw.className.match(/legend-color--([\w-]+)/);
+      if (!m) return;
+      var pct = ((tally[m[1]] || 0) / TOTAL) * 100;
+      var out = item.querySelector(".legend-pct");
+      if (!out) {
+        out = document.createElement("span");
+        out.className = "legend-pct";
+        item.appendChild(out);
+      }
+      out.textContent = pct.toFixed(1) + "%";
+      segs.push({ key: m[1], pct: pct });
+    });
+    if (!bar) return;
+    // Reuse segment nodes so widths animate between states.
+    var keep = {};
+    segs.forEach(function (s) {
+      var el = bar.querySelector('[data-k="' + s.key + '"]');
+      if (!el) {
+        el = document.createElement("span");
+        el.className = "pkr-seg pkr-seg--" + s.key;
+        el.dataset.k = s.key;
+        el.style.width = "0%";
+      }
+      bar.appendChild(el);
+      keep[s.key] = true;
+      requestAnimationFrame(function () {
+        el.style.width = s.pct + "%";
+      });
+    });
+    Array.prototype.slice.call(bar.children).forEach(function (el) {
+      if (!keep[el.dataset.k]) el.remove();
+    });
+  }
+
+  var lastHero = null;
+  var original = window.updateDisplay;
+  if (typeof original === "function") {
+    window.updateDisplay = function () {
+      original.apply(this, arguments);
+      var pos = document.getElementById("hero-position");
+      if (pos && lastHero !== null && pos.textContent !== lastHero) {
+        pos.classList.remove("is-swap");
+        void pos.offsetWidth;
+        pos.classList.add("is-swap");
+      }
+      if (pos) lastHero = pos.textContent;
+      renderBreakdown();
+      resetReadout();
+    };
+  }
+
+  function resetReadout() {
+    var hand = document.getElementById("pkr-readout-hand");
+    var text = document.getElementById("pkr-readout-text");
+    if (!hand || !text) return;
+    hand.textContent = "13×13";
+    text.textContent = "Hover a hand to inspect it";
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    var matrix = document.getElementById("hand-matrix");
+    if (!matrix) return;
+    // Diagonal wave: each cell's recolour is delayed by its distance from AA.
+    matrix.querySelectorAll(".hand-cell").forEach(function (c, i) {
+      var r = Math.floor(i / 13);
+      var col = i % 13;
+      c.style.setProperty("--wave", (r + col) * 14 + "ms");
+    });
+    renderBreakdown();
+
+    var hand = document.getElementById("pkr-readout-hand");
+    var text = document.getElementById("pkr-readout-text");
+    matrix.addEventListener("pointerover", function (e) {
+      var c = e.target.closest(".hand-cell");
+      if (!c) return;
+      var a = action(c);
+      hand.textContent = c.dataset.hand;
+      text.innerHTML = "";
+      var tag = document.createElement("span");
+      tag.className = "pkr-readout-tag legend-color--" + (GROUP[a] || a);
+      text.appendChild(tag);
+      text.appendChild(document.createTextNode(LABEL[a] + " · " + kind(c.dataset.hand) + " · " + combos(c.dataset.hand) + " combos"));
+    });
+    matrix.addEventListener("pointerleave", resetReadout);
+  });
+})();
+</script>
