@@ -63,9 +63,11 @@ sections:
   - title: Industry Experience
     type: entries
     items:
-      - when: Present
+      - when: Aug. 2025 – Present
         title: Co-founder
-        org: Topcited
+        org: Topcited · AI search visibility platform startup
+        bullets:
+          - Core algorithm research and development for a generative engine optimization (GEO) platform that helps brands improve their visibility in AI-generated answers.
       - when: Sep. 2023 – Jan. 2024
         title: Digital Transformation Intern
         org: Tektronix, Inc. · Shanghai, China
@@ -119,9 +121,12 @@ sections:
   - title: Skills
     type: skills
     items:
-      - name: Languages
-        tags: [Python, Java, TypeScript, JavaScript, SQL, HTML/CSS, R, MATLAB, Shell]
+      - name: ML Methods
+        tags:
+          ["Video Segmentation (DINOv3, SAM 3)", Vision-Language Models, SFT, GRPO, Prompt Optimization, LLM Evaluation, NeRF-based 3D Reconstruction]
       - name: ML &amp; Data
         tags: [PyTorch, TensorFlow, NumPy, Pandas, Matplotlib]
-      - name: Tools
-        tags: [Docker, AWS, Linux, Git, PostgreSQL, MySQL, Microsoft SQL, MongoDB]
+      - name: Languages
+        tags: [Python, SQL, R, MATLAB, Shell]
+      - name: Tools &amp; Platforms
+        tags: [Git, Docker, AWS, Linux/Unix, Anaconda, OpenAI]
