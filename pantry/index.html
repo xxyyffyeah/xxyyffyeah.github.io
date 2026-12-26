@@ -1,89 +1,633 @@
 <!doctype html>
 <html lang="zh-CN">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,nofollow,noarchive">
-<title>七日厨房 · 一人食</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f8f6ef;color:#203b32;font:16px/1.65 system-ui,"PingFang SC","Microsoft Yahei",sans-serif}main{max-width:980px;margin:auto;padding:24px 22px 60px}
-header,nav,.bar,summary,label{display:flex;align-items:center;gap:12px}
-header,.bar{justify-content:space-between}header{margin-bottom:22px}b,small,.tag{font-weight:650}small,.tag{font-size:13px;color:#54695f}
-button,a{font:inherit;color:inherit;cursor:pointer}button{border:1px solid #d7ded2;background:#fffef9;border-radius:999px;padding:6px 13px;font-size:14px}
-a{text-decoration:none}button:hover,summary:hover{color:#aa4927}nav{gap:5px;margin:16px 0 22px}nav button{flex:1;border-radius:15px;padding:10px 0;line-height:1.45}nav strong{display:block;font-size:20px}nav [aria-current=true]{background:#204b3d;color:white;border-color:transparent}
-.hero{background:#183f34;color:white;padding:26px 30px;border-radius:24px;position:relative;overflow:hidden;isolation:isolate}
-.hero svg{position:absolute;right:1%;height:118%;top:-9%;z-index:-1}.hero small{color:#c6ddbd;letter-spacing:2px}
-h1,h2,p{margin:0}h1{font:700 clamp(24px,4vw,38px)/1.4 Georgia,"Songti SC",serif;margin:9px 0}h2{font-size:19px;margin:10px 0}
-.hero p{color:#e1ebda;font-size:14px;max-width:68%}.cols{display:grid;grid-template-columns:1.2fr 1fr;gap:22px}
-details,.panel{background:#fffefa;border:1px solid #e3e3d8;border-radius:17px;margin-bottom:12px;overflow:hidden}
-summary{padding:16px;cursor:pointer;list-style:none;line-height:1.5}summary::-webkit-details-marker{display:none}summary:after{content:"+";margin-left:auto;font-size:21px;color:#567361}details[open]>summary:after{content:"−"}
-.tag{background:#eff2df;border-radius:11px;padding:9px 8px;flex:none;color:#295244}details:nth-of-type(3) .tag{background:#fce6d3;color:#984524}
-.inner,.panel{padding:0 18px 17px}.inner p{background:#f7f5ee;padding:12px;border-radius:12px;font-size:15px}
-ol{padding-left:23px;margin:12px 0 0}li{padding-left:3px;margin-bottom:8px}li::marker{font-weight:bold;color:#a14622}
-.panel{padding-top:13px}.panel h2{margin:0}label{align-items:flex-start;padding:12px 0;border-bottom:1px solid #eeeee7;font-size:15px;cursor:pointer}label:last-child{border:none}input{accent-color:#265743;width:20px;height:20px;margin:3px 0;flex:none}input:checked+span{text-decoration:line-through;color:#778379}
-progress{width:100%;height:6px;accent-color:#478664;border:0;display:block;margin:13px 0 5px}progress::-webkit-progress-bar{background:#eaece0}progress::-webkit-progress-value{background:#478664}
-.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.week button{border-radius:12px;padding:9px 3px;font-size:13px}.week b{display:block}
-footer{font-size:13px;color:#617369;margin-top:18px}footer a{text-decoration:underline}
-@media(max-width:720px){main{padding:16px 13px 42px}.cols{display:flex;flex-direction:column;gap:3px}.hero{padding:19px 15px}.hero svg{width:37%;right:-5%}.hero p{max-width:74%;font-size:13px}nav{margin-bottom:9px}nav button{font-size:12px;padding:8px 0}summary{padding:14px 12px;gap:9px}.week{grid-template-columns:repeat(2,1fr)}.week b{display:inline;margin-right:8px}.tag{font-size:12px}header{margin-bottom:15px}.inner{padding:0 14px 14px}}
-</style>
-<main>
-<header><b>◒　七日厨房</b><div><button id="today">今天</button> <button id="reset">从今天开始</button></div></header>
-<section class="hero">
-<svg viewBox="0 0 260 240" aria-hidden="true"><g transform="rotate(-18 130 120)">
-<circle cx="130" cy="120" r="112" fill="#eddbb7"/><circle cx="130" cy="120" r="98" fill="#fff5dc" stroke="#d4c599" stroke-width="3"/>
-<g fill="#efb24c" stroke="#ce8131" stroke-width="2"><path d="M145 48q42-16 54 18l-14 21-38-9Z"/><path d="M131 89l32-6 20 32-38 12-18-16Z"/><path d="M198 89q30 9 19 38l-27 7-10-28Z"/></g>
-<g fill="#69a771" stroke="#347554" stroke-width="7" stroke-linejoin="round"><path d="M129 189l37-36m-24 17 35 9m-34-10-3-24"/><circle cx="143" cy="144" r="17"/><circle cx="187" cy="171" r="18"/><circle cx="174" cy="144" r="19"/><circle cx="163" cy="172" r="14"/></g>
-<g fill="#e58d53" stroke="#a45432" stroke-width="2"><path d="M48 101Q72 31 130 46l-9 25Z"/><path d="M45 113l77-31-7 28-68 26Z"/><path d="M51 146l65-25 9 22-57 24Z"/><path d="M76 176l46-20-7 38Z"/></g></g></svg>
-<small id="date"></small><h1 id="title"></h1><p id="lead"></p></section>
-<nav id="days" aria-label="选择日期"></nav>
-<div class="cols"><section><h2>今天吃什么 <small>　点开看做法</small></h2><div id="food"></div></section>
-<aside><h2>备餐清单</h2><div class="panel"><div class="bar"><b id="count"></b><small>本机自动保存</small></div><progress id="meter"></progress><div id="tasks"></div></div>
-<div id="prep"></div></aside></div>
-<h2>七天晚餐</h2><div class="week" id="week"></div>
-<footer>一人份计划 · 肉和蔬菜按生重，燕麦和面条按干重，米饭按熟重。按实际包装重量调整。<br>日期跟随设备本地时间。勾选仅保存在此浏览器。<br><a href="https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts">冷藏冷冻参考</a>　<a href="https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures">熟度参考</a>　<a href="/">返回主页</a></footer>
-</main>
-<script>
-const $=id=>document.getElementById(id), key='pantry-v1-', memory={};
-function get(k){try{return localStorage.getItem(key+k)??memory[k]}catch{return memory[k]}}
-function save(k,v){memory[k]=String(v);try{localStorage.setItem(key+k,v)}catch{$('count').nextElementSibling.textContent='仅本次页面有效'}}
-const day=d=>Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000,now=()=>day(new Date()),fmt=n=>new Date(n*86400000),wd=n=>'日一二三四五六'[fmt(n).getUTCDay()],mod=n=>(n%7+7)%7;
-let selected=now(),anchor=Number(get('start')||day(new Date(2026,11,27)));
-const breakfast=['蓝莓隔夜燕麦＋鸡蛋','1 人份 · 前晚 5 分钟','燕麦 50g、无糖豆奶 250ml、奇亚籽 10g、蓝莓 100g、鸡蛋 2 枚',
-'前一晚把燕麦、奇亚籽和豆奶搅匀。静置 5 分钟，再搅一次防结团。','按包装说明处理冷冻蓝莓，需煮熟的先加热冷却，再铺在燕麦上。盖好冷藏 6–12 小时。','鸡蛋轻放入沸水，微沸煮 11–12 分钟，蛋黄蛋白全熟后冰水冷却，带壳冷藏。早餐取两枚。','早上搅匀即食。没提前泡？用豆奶小火煮燕麦约 5–8 分钟至软，拌入奇亚籽和处理好的蓝莓。'];
-const snack=['苹果与核桃','下午 · 1 分钟','苹果 1 个、原味核桃 15g','苹果洗净切块，配核桃。想换口味可用一小碗洗净去核的车厘子替换苹果。'];
-const dinners=[
-['番茄牛肉意面','2 份 · 25 分钟','全麦意面 160g、93% 瘦牛肉末 300g、白蘑菇 225g、洋葱 100g、Rao’s Marinara 300g、管装番茄膏 24g、蒜粉 2g、橄榄油 6g、黑胡椒少许',
-'洋葱切碎，蘑菇切片。锅加油中大火烧热，牛肉摊平煎 2 分钟再炒散，盛出。','原锅炒洋葱 3 分钟，放蘑菇炒至水汽减少。蔬菜拨到一边，番茄膏炒 1 分钟至砖红，加蒜粉。','牛肉回锅，倒入 Rao’s 和 100ml 水，小火炖 10–15 分钟，肉末中心达到 71°C。尝味再加黑胡椒和盐。若只有番茄碎，用 425g 代替两种酱，不另加水，炖至浓稠。','肉酱分两份，第二份及时冷藏。每顿现煮 80g 面，比包装时间提前 1 分钟捞出，留半杯面水。','一份面与一份热肉酱翻拌，加 2–3 勺面水收汁 1 分钟。剩余瓶装酱按标签冷藏，多余的分袋冷冻。'],
-['青椒肉丝盖饭','2 份 · 25 分钟','猪里脊 454g、青椒 3 个、洋葱 100g、熟米饭 400g、油 16g、生抽 25g、玉米淀粉 11g、白胡椒少许',
-'青椒去籽切丝，洋葱切丝。猪肉逆纹切细丝，加生抽 15g、水 20ml、淀粉 8g、白胡椒抓匀，冷藏 15 分钟。','另碗混合生抽 10g、水 40ml、淀粉 3g。热锅加一半油，分批炒散肉丝，盛出。','剩余油炒青椒和洋葱 2–3 分钟。肉丝回锅，搅匀调味汁后倒入，翻炒至肉丝熟透、酱汁挂匀。','整切猪肉中心至少 63°C，静置 3 分钟。平分两份，每顿配 200g 熟饭。'],
-['咖喱鸡肉饭','2 份 · 30 分钟','鸡胸肉 400g、土豆 250g、胡萝卜 200g、洋葱 200g、日式咖喱块 40g、油 10g、熟米饭 300g',
-'先切蔬菜。土豆和胡萝卜切 2cm 块，洋葱切片。鸡胸肉另用生肉板切丁。','中火热油炒软洋葱，加鸡肉炒至表面变色，再加土豆和胡萝卜炒 2 分钟。','倒入约 400ml 水，烧开后小火炖 15–20 分钟。土豆软了关火，搅入咖喱块，融化后再小火煮 5 分钟，勤搅防糊。','没有咖喱块就做家常焖鸡。上一步改用水 300ml、生抽 25g、蒜粉 3g、洋葱粉 2g 一起炖，最后开盖收汁。','鸡肉中心达到 74°C 后分成两份，每份配 150g 熟饭。'],
-['牛肉鸡蛋炒饭','1 份 · 15 分钟','牛肉末约 154g、鸡蛋 2 枚、熟米饭 180g、胡萝卜 100g、洋葱 50g、油 7g、生抽 10g、黑胡椒少许',
-'胡萝卜和洋葱切小丁，米饭拨散。鸡蛋打匀，热锅下少量油，炒凝固盛出。','余油煸炒牛肉末至焦香并达到 71°C，加入蔬菜丁炒软。','加入米饭压散翻炒，加生抽和黑胡椒。鸡蛋回锅翻匀，使用冷饭时整锅热透至 74°C。']];
-function lunch(i){
-let n=i<3?3:2,a=n===3,b=i<5;
-return ['香煎鸡胸＋黄土豆＋西兰花',a?'白胡椒蒜香 · 3 份':'黑椒蒜香 葱香白胡椒'.split(' ')[+!b]+' · 2 份',
-'鸡胸肉 '+200*n+'g、黄土豆 '+300*n+'g、冷冻西兰花每顿约 194g、食用油 '+7*n+'g',
-'切配前洗手，土豆洗净切 4cm 块。生鸡肉不用冲洗，另用生肉板横片成 1.5–2cm 厚。处理完洗手，清洗刀具、砧板和台面。',
-'腌料用'+(a?'水 30ml、生抽 20g、白胡椒 1g、蒜粉和洋葱粉各 3g':b?'水 20ml、生抽 8g、黑胡椒 2g、蒜粉 4g、洋葱粉 2g':'水 20ml、生抽 10g、白胡椒 1g、蒜粉 1g、洋葱粉 4g')+'。可先在水里溶入小苏打 '+(a?'1g':'0.6g')+'，没有精细秤就省略。抓匀后加玉米淀粉 '+(a?'10g':'7g')+'，拌入一半油，盖好冷藏 20–30 分钟。',
-'腌肉时土豆冷水下锅，水没过土豆，水开后小火煮 15–20 分钟，叉子能轻松穿透就沥干，撒少许盐和胡椒。',
-'平底锅中火加余油，鸡肉不重叠，每面煎约 3–5 分钟。最厚处达到 74°C（165°F）后放干净盘中，静置 5 分钟。丢弃剩余生腌汁。',
-'鸡肉和土豆各平分成 '+n+' 份，多的装浅盒及时冷藏。西兰花每顿从冷冻室取一份，按袋上说明煮熟沥干，拌蒜粉和少量生抽。']}
-const setup=['首次备餐与分装','一周用量 · 约 20 分钟','鸡胸肉约 2kg、牛肉末 454g、猪里脊 454g、鸡蛋 16 枚。另备米、油、生抽、盐和胡椒。','鸡胸肉按 600g、400g、400g 分三袋做午餐，另装 400g 做咖喱，多余单独留作备用。先不加腌料。','牛肉末分 300g 和 154g，猪里脊单独一袋。标注菜名和日期。只冷藏一两天内要做的肉，其余压平冷冻。','冷冻肉提前一晚移到冷藏室底层，用盘子接住汁液。大块还没化透可密封后浸冷水，每半小时换水，解冻后立即烹饪。','土豆避光、洋葱分开放。蘑菇、青椒、胡萝卜、豆奶和鸡蛋冷藏。西兰花和蓝莓保持冷冻。'];
-const safe=['保存与复热','冷藏 ≤4°C · 冷冻 ≤−18°C','生鸡肉和生肉末冷藏 1–2 天，熟肉和熟土豆冷藏 3–4 天，全熟带壳蛋冷藏最多 7 天。','熟食分浅盒，尽快冷藏，最迟 2 小时内，环境超过 32°C 时限 1 小时。米饭尽量现做，多余的迅速分装冷冻。','只取当顿的量，加少许水，盖可透气的微波盖。中途翻动，检查多处热至 74°C。'];
-const dish=i=>dinners[Math.floor(i/2)],batchDays=[0,3,5];
-function card(label,r,again){return '<details><summary><span class="tag">'+label+'</span><div><b>'+r[0]+'</b><br><small>'+r[1]+'</small></div></summary><div class="inner">'+(again?'<p>'+again+'</p><h2>完整做法</h2>':'')+'<p>'+r[2]+'</p><ol>'+r.slice(3).map(t=>'<li>'+t+'</li>').join('')+'</ol></div></details>'}
-const thaw=['无需解冻，明晚继续吃肉酱。','明晚做肉丝，移 454g 猪里脊到冷藏。','明天午餐要用，移 400g 鸡胸肉到冷藏。','明晚做咖喱，移 400g 鸡胸肉到冷藏。','明天午餐要用，另移 400g 鸡胸肉到冷藏。','移约 154g 牛肉末到冷藏，明晚炒饭。','明天开新一轮，移 600g 鸡胸和 300g 牛肉末到冷藏。'];
-function draw(){
-const i=mod(selected-anchor),start=selected===anchor-1&&anchor===day(new Date(2026,11,27))?anchor:selected-i,d=fmt(selected),cook=batchDays.includes(i),r=dish(i),repeat=i%2===1;
-$('date').textContent=(selected===now()?'今天 · ':'')+(d.getUTCMonth()+1)+'月'+d.getUTCDate()+'日 周'+wd(selected)+' · DAY 0'+(i+1);
-$('title').textContent=r[0];$('lead').textContent=(cook?'午餐做'+(i===0?'三':'两')+'份':'午餐热一份')+'，'+(repeat?'晚餐复热。':i===6?'晚餐现炒一份。':'晚餐做两份，留一份明天吃。');
-for(const id of ['days','week']){
-$(id).replaceChildren();for(let j=0;j<7;j++){let t=start+j,b=document.createElement('button');b.innerHTML=id==='days'?(t===now()?'今天':'周'+wd(t))+'<strong>'+fmt(t).getUTCDate()+'</strong>':'<b>周'+wd(t)+'</b>'+dish(j)[0];b.setAttribute('aria-current',t===selected);b.onclick=()=>{selected=t;draw();if(id==='week'){$('food').children[2].open=true;$('food').children[2].scrollIntoView()}};$(id).append(b)}}
-let l=lunch(i),lh=cook?'':'取一份鸡胸和土豆，加一勺水盖好透气复热至 74°C。西兰花约 194g 现煮。',dh=repeat?['先热一份肉酱至 74°C。现煮全麦意面 80g，再和肉酱拌炒 1 分钟。','热一份青椒肉丝至 74°C，搭配 200g 熟米饭。','一份咖喱加少许水，搅拌加热至 74°C，搭配 150g 熟米饭。'][Math.floor(i/2)]:'';
-$('food').innerHTML=card('早餐',breakfast)+card('午餐',lh?[l[0],'复热＋现煮 · 1 份',...l.slice(2)]:l,lh)+card('晚餐',dh?[r[0],'复热 · 1 份',...r.slice(2)]:r,dh)+card('加餐',snack);
-$('prep').innerHTML=card('备餐',setup)+card('保存',safe);
-const tasks=selected===anchor-1&&anchor===day(new Date(2026,11,27))?['按下方分装清单处理生肉，留 600g 鸡胸和 300g 牛肉末冷藏。','煮 6 枚全熟蛋，带壳冷藏。','提前泡一杯蓝莓隔夜燕麦。','可提前按午餐配方煎 600g 鸡胸，煮 900g 土豆，分三盒冷藏。']:[...(i===0?['检查分装及 6 枚早餐蛋，已备好就跳过。']:i===3?['煮 8 枚早餐蛋，今天起每天 2 枚。']:[]),'早餐取一杯燕麦和两枚蛋。',cook?'午餐煎鸡胸 '+(i===0?600:400)+'g，煮土豆 '+(i===0?900:600)+'g，多余分盒冷藏。':'复热一盒鸡胸肉和土豆。','煮一份西兰花，约 194g。',dh||('做'+r[0]+(i===6?'一份。':'两份，留一份冷藏。')),...(i===0?[]:[thaw[i]]),...(i===6?['检查下周食材，准备明早的两枚蛋。']:[]),'睡前泡明天的燕麦，盖好冷藏。'];
-$('tasks').replaceChildren();let boxes=[];if(selected===anchor-1&&anchor===day(new Date(2026,11,27))){$('date').textContent='12月26日 周六 · 准备日';$('title').textContent='明天开始备餐';$('lead').textContent='下方预览第一天，今晚先分装、煮蛋、泡燕麦。';$('food').innerHTML=card('早餐',breakfast)+card('午餐',lunch(0))+card('晚餐',dinners[0])+card('加餐',snack)}function update(){let n=boxes.filter(b=>b.checked).length;$('count').textContent='完成 '+n+' / '+tasks.length;$('meter').max=tasks.length;$('meter').value=n}
-tasks.forEach((t,j)=>{let lab=document.createElement('label'),b=document.createElement('input'),s=document.createElement('span'),k=selected+'-'+i+'-'+j;b.type='checkbox';b.checked=get(k)==='1';b.onchange=()=>{save(k,b.checked?1:0);update()};s.textContent=t;lab.append(b,s);boxes.push(b);$('tasks').append(lab)});update()}
-$('today').onclick=()=>{selected=now();draw()};$('reset').onclick=()=>{if(confirm('把今天设为第一天？接下来七天将从番茄牛肉意面开始，每周循环。')){selected=anchor=now();save('start',anchor);draw()}};draw();
-</script></html>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow,noarchive" />
+  <title>七日厨房 · 一人食</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f8f6ef;
+      color: #203b32;
+      font:
+        16px/1.65 system-ui,
+        "PingFang SC",
+        "Microsoft Yahei",
+        sans-serif;
+    }
+    main {
+      max-width: 980px;
+      margin: auto;
+      padding: 24px 22px 60px;
+    }
+    header,
+    nav,
+    .bar,
+    summary,
+    label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    header,
+    .bar {
+      justify-content: space-between;
+    }
+    header {
+      margin-bottom: 22px;
+    }
+    b,
+    small,
+    .tag {
+      font-weight: 650;
+    }
+    small,
+    .tag {
+      font-size: 13px;
+      color: #54695f;
+    }
+    button,
+    a {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+    button {
+      border: 1px solid #d7ded2;
+      background: #fffef9;
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 14px;
+    }
+    a {
+      text-decoration: none;
+    }
+    button:hover,
+    summary:hover {
+      color: #aa4927;
+    }
+    nav {
+      gap: 5px;
+      margin: 16px 0 22px;
+    }
+    nav button {
+      flex: 1;
+      border-radius: 15px;
+      padding: 10px 0;
+      line-height: 1.45;
+    }
+    nav strong {
+      display: block;
+      font-size: 20px;
+    }
+    nav [aria-current="true"] {
+      background: #204b3d;
+      color: white;
+      border-color: transparent;
+    }
+    .hero {
+      background: #183f34;
+      color: white;
+      padding: 26px 30px;
+      border-radius: 24px;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .hero svg {
+      position: absolute;
+      right: 1%;
+      height: 118%;
+      top: -9%;
+      z-index: -1;
+    }
+    .hero small {
+      color: #c6ddbd;
+      letter-spacing: 2px;
+    }
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font:
+        700 clamp(24px, 4vw, 38px)/1.4 Georgia,
+        "Songti SC",
+        serif;
+      margin: 9px 0;
+    }
+    h2 {
+      font-size: 19px;
+      margin: 10px 0;
+    }
+    .hero p {
+      color: #e1ebda;
+      font-size: 14px;
+      max-width: 68%;
+    }
+    .cols {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 22px;
+    }
+    details,
+    .panel {
+      background: #fffefa;
+      border: 1px solid #e3e3d8;
+      border-radius: 17px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    summary {
+      padding: 16px;
+      cursor: pointer;
+      list-style: none;
+      line-height: 1.5;
+    }
+    summary::-webkit-details-marker {
+      display: none;
+    }
+    summary:after {
+      content: "+";
+      margin-left: auto;
+      font-size: 21px;
+      color: #567361;
+    }
+    details[open] > summary:after {
+      content: "−";
+    }
+    .tag {
+      background: #eff2df;
+      border-radius: 11px;
+      padding: 9px 8px;
+      flex: none;
+      color: #295244;
+    }
+    details:nth-of-type(3) .tag {
+      background: #fce6d3;
+      color: #984524;
+    }
+    .inner,
+    .panel {
+      padding: 0 18px 17px;
+    }
+    .inner p {
+      background: #f7f5ee;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 15px;
+    }
+    ol {
+      padding-left: 23px;
+      margin: 12px 0 0;
+    }
+    li {
+      padding-left: 3px;
+      margin-bottom: 8px;
+    }
+    li::marker {
+      font-weight: bold;
+      color: #a14622;
+    }
+    .panel {
+      padding-top: 13px;
+    }
+    .panel h2 {
+      margin: 0;
+    }
+    label {
+      align-items: flex-start;
+      padding: 12px 0;
+      border-bottom: 1px solid #eeeee7;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    label:last-child {
+      border: none;
+    }
+    input {
+      accent-color: #265743;
+      width: 20px;
+      height: 20px;
+      margin: 3px 0;
+      flex: none;
+    }
+    input:checked + span {
+      text-decoration: line-through;
+      color: #778379;
+    }
+    progress {
+      width: 100%;
+      height: 6px;
+      accent-color: #478664;
+      border: 0;
+      display: block;
+      margin: 13px 0 5px;
+    }
+    progress::-webkit-progress-bar {
+      background: #eaece0;
+    }
+    progress::-webkit-progress-value {
+      background: #478664;
+    }
+    .week {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+    .week button {
+      border-radius: 12px;
+      padding: 9px 3px;
+      font-size: 13px;
+    }
+    .week b {
+      display: block;
+    }
+    footer {
+      font-size: 13px;
+      color: #617369;
+      margin-top: 18px;
+    }
+    footer a {
+      text-decoration: underline;
+    }
+    @media (max-width: 720px) {
+      main {
+        padding: 16px 13px 42px;
+      }
+      .cols {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+      }
+      .hero {
+        padding: 19px 15px;
+      }
+      .hero svg {
+        width: 37%;
+        right: -5%;
+      }
+      .hero p {
+        max-width: 74%;
+        font-size: 13px;
+      }
+      nav {
+        margin-bottom: 9px;
+      }
+      nav button {
+        font-size: 12px;
+        padding: 8px 0;
+      }
+      summary {
+        padding: 14px 12px;
+        gap: 9px;
+      }
+      .week {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .week b {
+        display: inline;
+        margin-right: 8px;
+      }
+      .tag {
+        font-size: 12px;
+      }
+      header {
+        margin-bottom: 15px;
+      }
+      .inner {
+        padding: 0 14px 14px;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <b>●　七日厨房</b>
+      <div><button id="today">今天</button> <button id="reset">从今天开始</button></div>
+    </header>
+    <section class="hero">
+      <svg viewBox="0 0 260 240" aria-hidden="true">
+        <g transform="rotate(-18 130 120)">
+          <circle cx="130" cy="120" r="112" fill="#eddbb7" />
+          <circle cx="130" cy="120" r="98" fill="#fff5dc" stroke="#d4c599" stroke-width="3" />
+          <g fill="#efb24c" stroke="#ce8131" stroke-width="2">
+            <path d="M145 48q42-16 54 18l-14 21-38-9Z" />
+            <path d="M131 89l32-6 20 32-38 12-18-16Z" />
+            <path d="M198 89q30 9 19 38l-27 7-10-28Z" />
+          </g>
+          <g fill="#69a771" stroke="#347554" stroke-width="7" stroke-linejoin="round">
+            <path d="M129 189l37-36m-24 17 35 9m-34-10-3-24" />
+            <circle cx="143" cy="144" r="17" />
+            <circle cx="187" cy="171" r="18" />
+            <circle cx="174" cy="144" r="19" />
+            <circle cx="163" cy="172" r="14" />
+          </g>
+          <g fill="#e58d53" stroke="#a45432" stroke-width="2">
+            <path d="M48 101Q72 31 130 46l-9 25Z" />
+            <path d="M45 113l77-31-7 28-68 26Z" />
+            <path d="M51 146l65-25 9 22-57 24Z" />
+            <path d="M76 176l46-20-7 38Z" />
+          </g>
+        </g>
+      </svg>
+      <small id="date"></small>
+      <h1 id="title"></h1>
+      <p id="lead"></p>
+    </section>
+    <nav id="days" aria-label="选择日期"></nav>
+    <div class="cols">
+      <section>
+        <h2>今天吃什么 <small>　点开看做法</small></h2>
+        <div id="food"></div>
+      </section>
+      <aside>
+        <h2>备餐清单</h2>
+        <div class="panel">
+          <div class="bar"><b id="count"></b><small>本机自动保存</small></div>
+          <progress id="meter"></progress>
+          <div id="tasks"></div>
+        </div>
+        <div id="prep"></div>
+      </aside>
+    </div>
+    <h2>七天晚餐</h2>
+    <div class="week" id="week"></div>
+    <footer>
+      一人份计划 · 肉和蔬菜按生重，燕麦和面条按干重，米饭按熟重。按实际包装重量调整。<br />日期跟随设备本地时间。勾选仅保存在此浏览器。<br /><a
+        href="https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts"
+        >冷藏冷冻参考</a
+      >　<a href="https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures">熟度参考</a>　<a href="/">返回主页</a>
+    </footer>
+  </main>
+  <script>
+    const $ = (id) => document.getElementById(id),
+      key = "pantry-v1-",
+      memory = {};
+    function get(k) {
+      try {
+        return localStorage.getItem(key + k) ?? memory[k];
+      } catch {
+        return memory[k];
+      }
+    }
+    function save(k, v) {
+      memory[k] = String(v);
+      try {
+        localStorage.setItem(key + k, v);
+      } catch {
+        $("count").nextElementSibling.textContent = "仅本次页面有效";
+      }
+    }
+    const day = (d) => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000,
+      now = () => day(new Date()),
+      fmt = (n) => new Date(n * 86400000),
+      wd = (n) => "日一二三四五六"[fmt(n).getUTCDay()],
+      mod = (n) => ((n % 7) + 7) % 7;
+    let selected = now(),
+      anchor = Number(get("start") || day(new Date(2026, 11, 27)));
+    const breakfast = [
+      "蓝莓隔夜燕麦＋鸡蛋",
+      "1 人份 · 前晚 5 分钟",
+      "燕麦 50g、无糖豆奶 250ml、奇亚籽 10g、蓝莓 100g、鸡蛋 2 枚",
+      "前一晚把燕麦、奇亚籽和豆奶搅匀。静置 5 分钟，再搅一次防结团。",
+      "按包装说明处理冷冻蓝莓，需煮熟的先加热冷却，再铺在燕麦上。盖好冷藏 6–12 小时。",
+      "鸡蛋轻放入沸水，微沸煮 11–12 分钟，蛋黄蛋白全熟后冰水冷却，带壳冷藏。早餐取两枚。",
+      "早上搅匀即食。没提前泡？用豆奶小火煮燕麦约 5–8 分钟至软，拌入奇亚籽和处理好的蓝莓。",
+    ];
+    const snack = ["苹果与核桃", "下午 · 1 分钟", "苹果 1 个、原味核桃 15g", "苹果洗净切块，配核桃。想换口味可用一小碗洗净去核的车厘子替换苹果。"];
+    const dinners = [
+      [
+        "番茄牛肉意面",
+        "2 份 · 25 分钟",
+        "全麦意面 160g、93% 瘦牛肉末 300g、白蘑菇 225g、洋葱 100g、Rao’s Marinara 300g、管装番茄膏 24g、蒜粉 2g、橄榄油 6g、黑胡椒少许",
+        "洋葱切碎，蘑菇切片。锅加油中大火烧热，牛肉摊平煎 2 分钟再炒散，盛出。",
+        "原锅炒洋葱 3 分钟，放蘑菇炒至水汽减少。蔬菜拨到一边，番茄膏炒 1 分钟至砖红，加蒜粉。",
+        "牛肉回锅，倒入 Rao’s 和 100ml 水，小火炖 10–15 分钟，肉末中心达到 71°C。尝味再加黑胡椒和盐。若只有番茄碎，用 425g 代替两种酱，不另加水，炖至浓稠。",
+        "肉酱分两份，第二份及时冷藏。每顿现煮 80g 面，比包装时间提前 1 分钟捞出，留半杯面水。",
+        "一份面与一份热肉酱翻拌，加 2–3 勺面水收汁 1 分钟。剩余瓶装酱按标签冷藏，多余的分袋冷冻。",
+      ],
+      [
+        "青椒肉丝盖饭",
+        "2 份 · 25 分钟",
+        "猪里脊 454g、青椒 3 个、洋葱 100g、熟米饭 400g、油 16g、生抽 25g、玉米淀粉 11g、白胡椒少许",
+        "青椒去籽切丝，洋葱切丝。猪肉逆纹切细丝，加生抽 15g、水 20ml、淀粉 8g、白胡椒抓匀，冷藏 15 分钟。",
+        "另碗混合生抽 10g、水 40ml、淀粉 3g。热锅加一半油，分批炒散肉丝，盛出。",
+        "剩余油炒青椒和洋葱 2–3 分钟。肉丝回锅，搅匀调味汁后倒入，翻炒至肉丝熟透、酱汁挂匀。",
+        "整切猪肉中心至少 63°C，静置 3 分钟。平分两份，每顿配 200g 熟饭。",
+      ],
+      [
+        "咖喱鸡肉饭",
+        "2 份 · 30 分钟",
+        "鸡胸肉 400g、土豆 250g、胡萝卜 200g、洋葱 200g、日式咖喱块 40g、油 10g、熟米饭 300g",
+        "先切蔬菜。土豆和胡萝卜切 2cm 块，洋葱切片。鸡胸肉另用生肉板切丁。",
+        "中火热油炒软洋葱，加鸡肉炒至表面变色，再加土豆和胡萝卜炒 2 分钟。",
+        "倒入约 400ml 水，烧开后小火炖 15–20 分钟。土豆软了关火，搅入咖喱块，融化后再小火煮 5 分钟，勤搅防糊。",
+        "没有咖喱块就做家常焖鸡。上一步改用水 300ml、生抽 25g、蒜粉 3g、洋葱粉 2g 一起炖，最后开盖收汁。",
+        "鸡肉中心达到 74°C 后分成两份，每份配 150g 熟饭。",
+      ],
+      [
+        "牛肉鸡蛋炒饭",
+        "1 份 · 15 分钟",
+        "牛肉末约 154g、鸡蛋 2 枚、熟米饭 180g、胡萝卜 100g、洋葱 50g、油 7g、生抽 10g、黑胡椒少许",
+        "胡萝卜和洋葱切小丁，米饭拨散。鸡蛋打匀，热锅下少量油，炒凝固盛出。",
+        "余油煸炒牛肉末至焦香并达到 71°C，加入蔬菜丁炒软。",
+        "加入米饭压散翻炒，加生抽和黑胡椒。鸡蛋回锅翻匀，使用冷饭时整锅热透至 74°C。",
+      ],
+    ];
+    function lunch(i) {
+      let n = i < 3 ? 3 : 2,
+        a = n === 3,
+        b = i < 5;
+      return [
+        "香煎鸡胸＋黄土豆＋西兰花",
+        a ? "白胡椒蒜香 · 3 份" : "黑椒蒜香 葱香白胡椒".split(" ")[+!b] + " · 2 份",
+        "鸡胸肉 " + 200 * n + "g、黄土豆 " + 300 * n + "g、冷冻西兰花每顿约 194g、食用油 " + 7 * n + "g",
+        "切配前洗手，土豆洗净切 4cm 块。生鸡肉不用冲洗，另用生肉板横片成 1.5–2cm 厚。处理完洗手，清洗刀具、砧板和台面。",
+        "腌料用" +
+          (a
+            ? "水 30ml、生抽 20g、白胡椒 1g、蒜粉和洋葱粉各 3g"
+            : b
+              ? "水 20ml、生抽 8g、黑胡椒 2g、蒜粉 4g、洋葱粉 2g"
+              : "水 20ml、生抽 10g、白胡椒 1g、蒜粉 1g、洋葱粉 4g") +
+          "。可先在水里溶入小苏打 " +
+          (a ? "1g" : "0.6g") +
+          "，没有精细秤就省略。抓匀后加玉米淀粉 " +
+          (a ? "10g" : "7g") +
+          "，拌入一半油，盖好冷藏 20–30 分钟。",
+        "腌肉时土豆冷水下锅，水没过土豆，水开后小火煮 15–20 分钟，叉子能轻松穿透就沥干，撒少许盐和胡椒。",
+        "平底锅中火加余油，鸡肉不重叠，每面煎约 3–5 分钟。最厚处达到 74°C（165°F）后放干净盘中，静置 5 分钟。丢弃剩余生腌汁。",
+        "鸡肉和土豆各平分成 " + n + " 份，多的装浅盒及时冷藏。西兰花每顿从冷冻室取一份，按袋上说明煮熟沥干，拌蒜粉和少量生抽。",
+      ];
+    }
+    const setup = [
+      "首次备餐与分装",
+      "一周用量 · 约 20 分钟",
+      "鸡胸肉约 2kg、牛肉末 454g、猪里脊 454g、鸡蛋 16 枚。另备米、油、生抽、盐和胡椒。",
+      "鸡胸肉按 600g、400g、400g 分三袋做午餐，另装 400g 做咖喱，多余单独留作备用。先不加腌料。",
+      "牛肉末分 300g 和 154g，猪里脊单独一袋。标注菜名和日期。只冷藏一两天内要做的肉，其余压平冷冻。",
+      "冷冻肉提前一晚移到冷藏室底层，用盘子接住汁液。大块还没化透可密封后浸冷水，每半小时换水，解冻后立即烹饪。",
+      "土豆避光、洋葱分开放。蘑菇、青椒、胡萝卜、豆奶和鸡蛋冷藏。西兰花和蓝莓保持冷冻。",
+    ];
+    const safe = [
+      "保存与复热",
+      "冷藏 ≤4°C · 冷冻 ≤−18°C",
+      "生鸡肉和生肉末冷藏 1–2 天，熟肉和熟土豆冷藏 3–4 天，全熟带壳蛋冷藏最多 7 天。",
+      "熟食分浅盒，尽快冷藏，最迟 2 小时内，环境超过 32°C 时限 1 小时。米饭尽量现做，多余的迅速分装冷冻。",
+      "只取当顿的量，加少许水，盖可透气的微波盖。中途翻动，检查多处热至 74°C。",
+    ];
+    const dish = (i) => dinners[Math.floor(i / 2)],
+      batchDays = [0, 3, 5];
+    function card(label, r, again) {
+      return (
+        '<details><summary><span class="tag">' +
+        label +
+        "</span><div><b>" +
+        r[0] +
+        "</b><br><small>" +
+        r[1] +
+        '</small></div></summary><div class="inner">' +
+        (again ? "<p>" + again + "</p><h2>完整做法</h2>" : "") +
+        "<p>" +
+        r[2] +
+        "</p><ol>" +
+        r
+          .slice(3)
+          .map((t) => "<li>" + t + "</li>")
+          .join("") +
+        "</ol></div></details>"
+      );
+    }
+    const thaw = [
+      "无需解冻，明晚继续吃肉酱。",
+      "明晚做肉丝，移 454g 猪里脊到冷藏。",
+      "明天午餐要用，移 400g 鸡胸肉到冷藏。",
+      "明晚做咖喱，移 400g 鸡胸肉到冷藏。",
+      "明天午餐要用，另移 400g 鸡胸肉到冷藏。",
+      "移约 154g 牛肉末到冷藏，明晚炒饭。",
+      "明天开新一轮，移 600g 鸡胸和 300g 牛肉末到冷藏。",
+    ];
+    function draw() {
+      const i = mod(selected - anchor),
+        start = selected === anchor - 1 && anchor === day(new Date(2026, 11, 27)) ? anchor : selected - i,
+        d = fmt(selected),
+        cook = batchDays.includes(i),
+        r = dish(i),
+        repeat = i % 2 === 1;
+      $("date").textContent =
+        (selected === now() ? "今天 · " : "") + (d.getUTCMonth() + 1) + "月" + d.getUTCDate() + "日 周" + wd(selected) + " · DAY 0" + (i + 1);
+      $("title").textContent = r[0];
+      $("lead").textContent =
+        (cook ? "午餐做" + (i === 0 ? "三" : "两") + "份" : "午餐热一份") +
+        "，" +
+        (repeat ? "晚餐复热。" : i === 6 ? "晚餐现炒一份。" : "晚餐做两份，留一份明天吃。");
+      for (const id of ["days", "week"]) {
+        $(id).replaceChildren();
+        for (let j = 0; j < 7; j++) {
+          let t = start + j,
+            b = document.createElement("button");
+          b.innerHTML =
+            id === "days"
+              ? (t === now() ? "今天" : "周" + wd(t)) + "<strong>" + fmt(t).getUTCDate() + "</strong>"
+              : "<b>周" + wd(t) + "</b>" + dish(j)[0];
+          b.setAttribute("aria-current", t === selected);
+          b.onclick = () => {
+            selected = t;
+            draw();
+            if (id === "week") {
+              $("food").children[2].open = true;
+              $("food").children[2].scrollIntoView();
+            }
+          };
+          $(id).append(b);
+        }
+      }
+      let l = lunch(i),
+        lh = cook ? "" : "取一份鸡胸和土豆，加一勺水盖好透气复热至 74°C。西兰花约 194g 现煮。",
+        dh = repeat
+          ? [
+              "先热一份肉酱至 74°C。现煮全麦意面 80g，再和肉酱拌炒 1 分钟。",
+              "热一份青椒肉丝至 74°C，搭配 200g 熟米饭。",
+              "一份咖喱加少许水，搅拌加热至 74°C，搭配 150g 熟米饭。",
+            ][Math.floor(i / 2)]
+          : "";
+      $("food").innerHTML =
+        card("早餐", breakfast) +
+        card("午餐", lh ? [l[0], "复热＋现煮 · 1 份", ...l.slice(2)] : l, lh) +
+        card("晚餐", dh ? [r[0], "复热 · 1 份", ...r.slice(2)] : r, dh) +
+        card("加餐", snack);
+      $("prep").innerHTML = card("备餐", setup) + card("保存", safe);
+      const tasks =
+        selected === anchor - 1 && anchor === day(new Date(2026, 11, 27))
+          ? [
+              "按下方分装清单处理生肉，留 600g 鸡胸和 300g 牛肉末冷藏。",
+              "煮 6 枚全熟蛋，带壳冷藏。",
+              "提前泡一杯蓝莓隔夜燕麦。",
+              "准备明天用的 900g 土豆和腌料，明天再煎鸡胸。",
+            ]
+          : [
+              ...(i === 0 ? ["检查分装及 6 枚早餐蛋，已备好就跳过。"] : i === 3 ? ["煮 8 枚早餐蛋，今天起每天 2 枚。"] : []),
+              "早餐取一杯燕麦和两枚蛋。",
+              cook ? "午餐煎鸡胸 " + (i === 0 ? 600 : 400) + "g，煮土豆 " + (i === 0 ? 900 : 600) + "g，多余分盒冷藏。" : "复热一盒鸡胸肉和土豆。",
+              "煮一份西兰花，约 194g。",
+              dh || "做" + r[0] + (i === 6 ? "一份。" : "两份，留一份冷藏。"),
+              ...(i === 0 ? [] : [thaw[i]]),
+              ...(i === 6 ? ["检查下周食材，准备明早的两枚蛋。"] : []),
+              "睡前泡明天的燕麦，盖好冷藏。",
+            ];
+      $("tasks").replaceChildren();
+      let boxes = [];
+      if (selected === anchor - 1 && anchor === day(new Date(2026, 11, 27))) {
+        $("date").textContent = "12月26日 周六 · 准备日";
+        $("title").textContent = "明天开始备餐";
+        $("lead").textContent = "下方预览第一天，今晚先分装、煮蛋、泡燕麦。";
+        $("food").innerHTML = card("早餐", breakfast) + card("午餐", lunch(0)) + card("晚餐", dinners[0]) + card("加餐", snack);
+      }
+      function update() {
+        let n = boxes.filter((b) => b.checked).length;
+        $("count").textContent = "完成 " + n + " / " + tasks.length;
+        $("meter").max = tasks.length;
+        $("meter").value = n;
+      }
+      tasks.forEach((t, j) => {
+        let lab = document.createElement("label"),
+          b = document.createElement("input"),
+          s = document.createElement("span"),
+          k = selected + "-" + i + "-" + j;
+        b.type = "checkbox";
+        b.checked = get(k) === "1";
+        b.onchange = () => {
+          save(k, b.checked ? 1 : 0);
+          update();
+        };
+        s.textContent = t;
+        lab.append(b, s);
+        boxes.push(b);
+        $("tasks").append(lab);
+      });
+      update();
+    }
+    $("today").onclick = () => {
+      selected = now();
+      draw();
+    };
+    $("reset").onclick = () => {
+      if (confirm("把今天设为第一天？接下来七天将从番茄牛肉意面开始，每周循环。")) {
+        selected = anchor = now();
+        save("start", anchor);
+        draw();
+      }
+    };
+    let lastDay = now();
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && lastDay !== now()) {
+        selected = lastDay = now();
+        draw();
+      }
+    });
+    draw();
+  </script>
+</html>
