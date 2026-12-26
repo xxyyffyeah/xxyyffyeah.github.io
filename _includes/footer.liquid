@@ -2,7 +2,7 @@
   &copy; Copyright {{ site.time | date: '%Y' }}
   {{ site.first_name }}
   {{ site.middle_name }}
-  {{ site.last_name }}. {{ site.footer_text }}
+  {{ site.last_name }}{% if page.url == '/' %}<a href="{{ '/pantry/' | relative_url }}" aria-label="Weekly kitchen" rel="nofollow" style="color:inherit;text-decoration:none;display:inline-block;padding:5px 10px 5px 1px;margin:-5px -10px -5px -1px;position:relative">.</a>{% else %}.{% endif %} {{ site.footer_text }}
   {% if site.impressum_path %}
     <a href="{{ site.url }}{{ site.baseurl }}{{ site.impressum_path }}">Impressum</a>.
   {% endif %}
