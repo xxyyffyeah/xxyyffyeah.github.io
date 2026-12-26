@@ -303,6 +303,64 @@
         padding: 0 14px 14px;
       }
     }
+    #meat {
+      padding: 12px 16px 16px;
+    }
+    #meat h2 {
+      margin: 0;
+    }
+    .stores {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 10px 0;
+    }
+    .stores div {
+      padding: 12px;
+      border-radius: 12px;
+      background: #eef2e7;
+      font-size: 14px;
+    }
+    .stores div:first-child {
+      background: #fae8d7;
+    }
+    .stores div:last-child {
+      background: #e5f0f4;
+    }
+    .stores strong {
+      display: block;
+      font-size: 21px;
+      line-height: 1.4;
+      margin: 3px 0;
+    }
+    .stores span {
+      display: block;
+    }
+    #meat details {
+      margin: 10px 0 0;
+      background: transparent;
+    }
+    #meat summary {
+      font-size: 14px;
+      padding: 7px 12px;
+    }
+    #meat p {
+      font-size: 14px;
+    }
+    @media (max-width: 720px) {
+      .stores {
+        grid-template-columns: 1fr 1fr;
+      }
+      #meat {
+        padding: 12px;
+      }
+      .stores div {
+        padding: 9px;
+      }
+      .stores strong {
+        font-size: 18px;
+      }
+    }
   </style>
   <main>
     <header>
@@ -339,6 +397,7 @@
       <p id="lead"></p>
     </section>
     <nav id="days" aria-label="选择日期"></nav>
+    <section class="panel" id="meat" aria-label="每日肉类分配"></section>
     <div class="cols">
       <section>
         <h2>今天吃什么 <small>　点开看做法</small></h2>
@@ -466,9 +525,9 @@
     const setup = [
       "首次备餐与分装",
       "一周用量 · 约 20 分钟",
-      "鸡胸肉约 2kg、牛肉末 454g、猪里脊 454g、鸡蛋 16 枚。另备米、油、生抽、盐和胡椒。",
-      "鸡胸肉按 600g、400g、400g 分三袋做午餐，另装 400g 做咖喱，多余单独留作备用。先不加腌料。",
-      "牛肉末分 300g 和 154g，猪里脊单独一袋。标注菜名和日期。只冷藏一两天内要做的肉，其余压平冷冻。",
+      "本周用鸡胸肉 1800g、牛肉末 454g、猪里脊 454g、鸡蛋 16 枚。另备米、油、生抽、盐和胡椒。",
+      "鸡胸肉留 600g 冷藏，第一天煎 3 份午餐。另冻 3 袋，每袋 400g，分别写上「第4天午餐」「第5天咖喱」「第6天午餐」。其余单独冷冻，先不加腌料。",
+      "牛肉末留 300g 冷藏，第一天做肉酱。剩下约 154g 标「第7天炒饭」，猪里脊 454g 标「第3天肉丝」，分袋压平冷冻。",
       "冷冻肉提前一晚移到冷藏室底层，用盘子接住汁液。大块还没化透可密封后浸冷水，每半小时换水，解冻后立即烹饪。",
       "土豆避光、洋葱分开放。蘑菇、青椒、胡萝卜、豆奶和鸡蛋冷藏。西兰花和蓝莓保持冷冻。",
     ];
@@ -501,15 +560,77 @@
         "</ol></div></details>"
       );
     }
-    const thaw = [
-      "无需解冻，明晚继续吃肉酱。",
-      "明晚做肉丝，移 454g 猪里脊到冷藏。",
-      "明天午餐要用，移 400g 鸡胸肉到冷藏。",
-      "明晚做咖喱，移 400g 鸡胸肉到冷藏。",
-      "明天午餐要用，另移 400g 鸡胸肉到冷藏。",
-      "移约 154g 牛肉末到冷藏，明晚炒饭。",
-      "明天开新一轮，移 600g 鸡胸和 300g 牛肉末到冷藏。",
+    // Scheduled raw portions, indexed by cooking day. Extra meat stays frozen.
+    const batches = [
+      [
+        [0, 600, "午餐 3 份"],
+        [1, 300, "肉酱 2 份"],
+      ],
+      [],
+      [[2, 454, "肉丝 2 份"]],
+      [[0, 400, "午餐 2 份"]],
+      [[0, 400, "咖喱 2 份"]],
+      [[0, 400, "午餐 2 份"]],
+      [[1, 154, "炒饭 1 份"]],
     ];
+    const meats = ["鸡胸肉", "牛肉末", "猪里脊"];
+    const cooked = [["鸡胸 2 份", "肉酱 1 份"], ["鸡胸 1 份"], ["青椒肉丝 1 份"], ["鸡胸 1 份"], ["咖喱鸡 1 份"], ["鸡胸 1 份"], []];
+    const describe = (batch) => batch.map(([m, g]) => meats[m] + " " + g + "g").join("、");
+    const total = (batch) => batch.reduce((sum, b) => sum + b[1], 0);
+    function meatPanel(index) {
+      const prep = index < 0,
+        last = index === 6,
+        cook = prep ? [] : batches[index],
+        next = last ? [] : batches[index + 1],
+        left = prep ? [] : cooked[index];
+      const frozen = batches.slice(index + 2).flat(),
+        stock = meats.map((_, m) => total(frozen.filter((b) => b[0] === m)));
+      const tile = (name, value, lines) =>
+        "<div><b>" + name + "</b><strong>" + value + "</strong>" + lines.map((t) => "<span>" + t + "</span>").join("") + "</div>";
+      const note = prep
+        ? "今晚先分袋，明天再做。"
+        : last
+          ? "本周已用完。若明天继续，另备下一轮鸡胸肉 600g 和牛肉末 300g，今晚放冷藏。"
+          : next.length
+            ? "今晚把指定的冻肉移到冷藏室底层，明天全部做熟。"
+            : "今晚不用解冻，明天吃留好的两份熟菜。";
+      $("meat").innerHTML =
+        '<div class="bar"><h2>肉类分配</h2><small>生肉称重 · 熟菜按份</small></div><div class="stores">' +
+        tile(
+          "今天做熟",
+          total(cook) + "g",
+          cook.length ? cook.map(([m, g, use]) => meats[m] + " " + g + "g · " + use.replace(/ /g, "")) : [prep ? "生肉只分装" : "午晚餐都复热"]
+        ) +
+        tile("餐后冷藏", left.reduce((n, t) => n + Number(t.match(/\d+/)[0]), 0) + " 份熟菜", left.length ? left : ["不留熟菜"]) +
+        tile(
+          prep ? "今晚留冷藏" : "今晚移到冷藏",
+          total(next) + "g",
+          next.length ? next.map((x) => describe([x])) : [last ? "本周无需解冻" : "不用解冻"]
+        ) +
+        tile(
+          "夜间冷冻余量",
+          total(frozen) + "g",
+          stock.flatMap((g, m) => (g ? [meats[m] + " " + g + "g"] : [])).concat(frozen.length ? [] : ["本周配额用完"])
+        ) +
+        "</div><p>" +
+        note +
+        "</p><small>按计划计算，不含备用肉。每份午餐用 200g 生鸡胸，煎熟后均分。</small>" +
+        "<details " +
+        (prep ? "open" : "") +
+        '><summary>刚买回来怎么分袋？</summary><div class="inner"><p>按第一天开火前一晚分装，次日要做的 900g 放冷藏，本周其余 1808g 放冷冻。若今天直接开做，就把 900g 当天做熟。</p><ol>' +
+        setup
+          .slice(3, 5)
+          .map((t) => "<li>" + t + "</li>")
+          .join("") +
+        "<li>鸡胸若实称 4.5 lb（约 2040g），扣掉本周 1800g，约 240g 另冻备用。这样首晚冷冻共约 2048g。实际多出的量以秤为准。</li></ol></div></details>";
+    }
+    const thaw = batches.map((_, i) =>
+      i === 6
+        ? "若明天继续，另备下一周鸡胸 600g 和牛肉末 300g，今晚放冷藏。"
+        : i === 0
+          ? "无需解冻，明晚继续吃肉酱。"
+          : "今晚从冷冻移到冷藏：" + describe(batches[i + 1]) + "，明天做" + batches[i + 1][0][2] + "。"
+    );
     function draw() {
       const i = mod(selected - anchor),
         start = selected === anchor - 1 && anchor === day(new Date(2026, 11, 27)) ? anchor : selected - i,
@@ -563,7 +684,7 @@
       const tasks =
         selected === anchor - 1 && anchor === day(new Date(2026, 11, 27))
           ? [
-              "按下方分装清单处理生肉，留 600g 鸡胸和 300g 牛肉末冷藏。",
+              "冷藏鸡胸 600g、牛肉末 300g。冷冻鸡胸 3 袋各 400g、牛肉末 154g、里脊 454g，余肉另冻。",
               "煮 6 枚全熟蛋，带壳冷藏。",
               "提前泡一杯蓝莓隔夜燕麦。",
               "准备明天用的 900g 土豆和腌料，明天再煎鸡胸。",
@@ -571,9 +692,17 @@
           : [
               ...(i === 0 ? ["检查分装及 6 枚早餐蛋，已备好就跳过。"] : i === 3 ? ["煮 8 枚早餐蛋，今天起每天 2 枚。"] : []),
               "早餐取一杯燕麦和两枚蛋。",
-              cook ? "午餐煎鸡胸 " + (i === 0 ? 600 : 400) + "g，煮土豆 " + (i === 0 ? 900 : 600) + "g，多余分盒冷藏。" : "复热一盒鸡胸肉和土豆。",
+              cook
+                ? "午餐煎鸡胸 " +
+                  (i === 0 ? 600 : 400) +
+                  "g，煮土豆 " +
+                  (i === 0 ? 900 : 600) +
+                  "g，吃一份，冷藏剩下的 " +
+                  (i === 0 ? 2 : 1) +
+                  " 份。"
+                : "复热一盒鸡胸肉和土豆。",
               "煮一份西兰花，约 194g。",
-              dh || "做" + r[0] + (i === 6 ? "一份。" : "两份，留一份冷藏。"),
+              dh || "用" + describe(batches[i].slice(-1)) + " 做" + r[0] + (i === 6 ? "一份。" : "两份，留一份冷藏。"),
               ...(i === 0 ? [] : [thaw[i]]),
               ...(i === 6 ? ["检查下周食材，准备明早的两枚蛋。"] : []),
               "睡前泡明天的燕麦，盖好冷藏。",
@@ -586,6 +715,7 @@
         $("lead").textContent = "下方预览第一天，今晚先分装、煮蛋、泡燕麦。";
         $("food").innerHTML = card("早餐", breakfast) + card("午餐", lunch(0)) + card("晚餐", dinners[0]) + card("加餐", snack);
       }
+      meatPanel(selected < start ? -1 : i);
       function update() {
         let n = boxes.filter((b) => b.checked).length;
         $("count").textContent = "完成 " + n + " / " + tasks.length;
