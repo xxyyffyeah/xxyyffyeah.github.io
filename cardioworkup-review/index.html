@@ -1,0 +1,1416 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow,noarchive" />
+    <meta name="referrer" content="no-referrer" />
+    <title>CardioWorkup physician review</title>
+    <link rel="icon" href="data:," />
+    <style>
+      :root {
+        --page: #eef1f4;
+        --sheet: #fbfcfd;
+        --ink: #1b2733;
+        --muted: #566573;
+        --line: #cbd3db;
+        --room: #1a2026;
+        --room2: #2a323a;
+        --roomtext: #dbe2e8;
+        --act: #0a5a78;
+        --act2: #08455d;
+        --bad: #a62c50;
+        --ref: #e3eef3;
+        --ok: #2d6a4a;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--page);
+        color: var(--ink);
+        font:
+          16px/1.55 Seravek,
+          "Gill Sans Nova",
+          Ubuntu,
+          Calibri,
+          "Source Sans 3",
+          "Segoe UI",
+          sans-serif;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      ul,
+      ol,
+      dl,
+      dd,
+      fieldset {
+        margin: 0;
+        padding: 0;
+      }
+      h1 {
+        font-size: 30px;
+        line-height: 1.2;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+      h2 {
+        font-size: 20px;
+        line-height: 1.3;
+        font-weight: 600;
+      }
+      h3 {
+        font-size: 16px;
+        font-weight: 600;
+      }
+      fieldset {
+        border: 0;
+        min-width: 0;
+      }
+      legend {
+        padding: 0 0 9px;
+        font-weight: 600;
+      }
+      a {
+        color: var(--act);
+      }
+      button,
+      input,
+      textarea,
+      select {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      :focus-visible {
+        outline: 3px solid #e0a52e;
+        outline-offset: 2px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .btn {
+        background: var(--act);
+        color: #fff;
+        border: 0;
+        border-radius: 6px;
+        padding: 11px 18px;
+        font-weight: 600;
+        min-height: 44px;
+      }
+      .btn:hover {
+        background: var(--act2);
+      }
+      .btn:disabled {
+        background: #9aa8b3;
+        cursor: default;
+      }
+      .quiet {
+        background: none;
+        border: 0;
+        color: var(--act);
+        padding: 10px 4px;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        min-height: 44px;
+      }
+      .field {
+        display: block;
+        width: 100%;
+        font-weight: 400;
+        background: #fff;
+        border: 1px solid #98a6b2;
+        border-radius: 5px;
+        padding: 10px 12px;
+      }
+      textarea.field {
+        resize: vertical;
+        min-height: 74px;
+      }
+      .hint {
+        color: var(--muted);
+        font-size: 15px;
+      }
+      .warn {
+        color: var(--bad);
+        font-weight: 600;
+      }
+
+      .narrow {
+        max-width: 660px;
+        margin: 0 auto;
+        padding: 9vh 22px 60px;
+        display: grid;
+        gap: 22px;
+      }
+      .narrow form {
+        display: grid;
+        gap: 12px;
+      }
+      .codeline {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .codeline .field {
+        flex: 1 1 260px;
+        width: auto;
+      }
+
+      .home {
+        max-width: 920px;
+        margin: 0 auto;
+        padding: 44px 22px 70px;
+        display: grid;
+        gap: 34px;
+      }
+      .home .lead {
+        max-width: 66ch;
+        display: grid;
+        gap: 12px;
+      }
+      .who {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .who label {
+        display: grid;
+        gap: 5px;
+        font-weight: 600;
+      }
+      .cases {
+        list-style: none;
+        border-top: 1px solid var(--line);
+      }
+      .cases li {
+        border-bottom: 1px solid var(--line);
+      }
+      .cases button {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 5.2em 1fr auto;
+        gap: 16px;
+        align-items: baseline;
+        text-align: left;
+        background: none;
+        border: 0;
+        padding: 13px 6px;
+      }
+      .cases button:hover {
+        background: #e3e9ee;
+      }
+      .cases b {
+        font-weight: 600;
+      }
+      .cases .st {
+        font-weight: 600;
+        color: var(--muted);
+      }
+      .cases .st.done {
+        color: var(--ok);
+      }
+      .cases .st.mid {
+        color: var(--act);
+      }
+      .row {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+
+      .bar {
+        display: flex;
+        gap: 18px;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 20px;
+        height: 56px;
+        background: var(--sheet);
+        border-bottom: 1px solid var(--line);
+        position: sticky;
+        top: 0;
+        z-index: 2;
+      }
+      .bar .steps {
+        display: flex;
+        gap: 4px;
+      }
+      .bar .steps button {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        border: 1px solid transparent;
+        background: none;
+        color: var(--muted);
+        font-size: 15px;
+        padding: 0;
+      }
+      .bar .steps button.done {
+        color: var(--ok);
+        font-weight: 600;
+      }
+      .bar .steps button[aria-current] {
+        border-color: var(--ink);
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .case {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 410px;
+        min-height: calc(100vh - 56px);
+      }
+      .study {
+        background: var(--room);
+        color: var(--roomtext);
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr) auto;
+        height: calc(100vh - 56px);
+        position: sticky;
+        top: 56px;
+      }
+      .stagebar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding: 6px 16px;
+        min-height: 52px;
+      }
+      .tools {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+      }
+      .tools button {
+        background: var(--room2);
+        color: var(--roomtext);
+        border: 0;
+        border-radius: 5px;
+        min-width: 40px;
+        min-height: 36px;
+        padding: 4px 11px;
+      }
+      .tools button:hover {
+        background: #3a444e;
+      }
+      .tools button[aria-pressed="true"] {
+        background: var(--roomtext);
+        color: var(--room);
+      }
+      .stage {
+        overflow: auto;
+        display: flex;
+        min-height: 0;
+      }
+      .stage > * {
+        margin: auto;
+        flex: none;
+        display: block;
+      }
+      .stage img.pan {
+        cursor: grab;
+      }
+      .stage .wait {
+        color: #9fb0bd;
+      }
+      .audio {
+        display: grid;
+        gap: 14px;
+        justify-items: center;
+        padding: 20px;
+        text-align: center;
+      }
+      .audio audio {
+        width: min(480px, 76vw);
+      }
+      .strip {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        padding: 10px 14px 14px;
+        background: #12171b;
+      }
+      .strip button {
+        flex: 0 0 124px;
+        display: grid;
+        grid-template-rows: 74px auto;
+        gap: 5px;
+        background: none;
+        border: 0;
+        padding: 4px;
+        border-radius: 5px;
+        color: #a9b7c2;
+        text-align: left;
+        font-size: 14px;
+        line-height: 1.25;
+      }
+      .strip .pic {
+        background: #000 center/contain no-repeat;
+        border-radius: 3px;
+        display: grid;
+        place-items: center;
+        font-size: 15px;
+        color: var(--roomtext);
+      }
+      .strip button[aria-current] {
+        background: var(--room2);
+        color: #fff;
+      }
+      .strip .pic {
+        position: relative;
+      }
+      .strip .name {
+        min-height: 2.5em;
+      }
+      .strip button.seen .pic::after {
+        content: "✓";
+        position: absolute;
+        right: 3px;
+        bottom: 3px;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: var(--roomtext);
+        color: var(--room);
+        font-size: 13px;
+        line-height: 20px;
+        text-align: center;
+      }
+      .sheet {
+        background: var(--sheet);
+        padding: 22px 24px 40px;
+        display: grid;
+        gap: 24px;
+        align-content: start;
+        border-left: 1px solid var(--line);
+      }
+      .sheet dl {
+        display: grid;
+        gap: 10px;
+      }
+      .history {
+        display: grid;
+        gap: 18px;
+      }
+      .sheet dt {
+        font-weight: 600;
+      }
+      .sheet dd {
+        overflow-wrap: anywhere;
+      }
+      .q {
+        display: grid;
+        gap: 9px;
+      }
+      .q + .q {
+        margin-top: 20px;
+      }
+      .opts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .opts label {
+        position: relative;
+      }
+      .opts input {
+        position: absolute;
+        opacity: 0;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        cursor: pointer;
+      }
+      .opts span {
+        display: block;
+        border: 1px solid #98a6b2;
+        border-radius: 5px;
+        background: #fff;
+        padding: 8px 13px;
+      }
+      .opts input:hover + span {
+        border-color: var(--act);
+      }
+      .opts input:checked + span {
+        background: var(--act);
+        border-color: var(--act);
+        color: #fff;
+      }
+      .opts input:focus-visible + span {
+        outline: 3px solid #e0a52e;
+        outline-offset: 2px;
+      }
+      .checks {
+        display: grid;
+        gap: 2px;
+      }
+      .checks label {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        padding: 5px 0;
+      }
+      .checks input {
+        width: 19px;
+        height: 19px;
+        margin: 3px 0 0;
+        accent-color: var(--act);
+        flex: none;
+      }
+      .ref {
+        background: var(--ref);
+        border-radius: 6px;
+        padding: 15px 17px;
+        display: grid;
+        gap: 8px;
+      }
+      .ref ul {
+        list-style: none;
+        display: grid;
+        gap: 8px;
+        font-size: 17px;
+        overflow-wrap: anywhere;
+      }
+      .ref .src {
+        font-size: 15px;
+        color: #4d5a66;
+      }
+      @media (max-width: 1020px) {
+        .case {
+          display: flex;
+          flex-direction: column;
+        }
+        .study {
+          position: static;
+          height: auto;
+          min-width: 0;
+          grid-template-rows: auto 56vh auto;
+        }
+        .sheet {
+          display: contents;
+        }
+        .history,
+        .work {
+          background: var(--sheet);
+          padding: 20px 22px;
+        }
+        .history {
+          order: -1;
+        }
+        .work {
+          flex: 1;
+          padding-bottom: 40px;
+        }
+      }
+      @media (max-width: 640px) {
+        h1 {
+          font-size: 26px;
+        }
+        .who {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .cases button {
+          grid-template-columns: 4.6em 1fr;
+          row-gap: 2px;
+        }
+        .cases .st {
+          grid-column: 2;
+        }
+        .bar {
+          padding: 4px 12px;
+          gap: 0 8px;
+          flex-wrap: wrap;
+          height: auto;
+          position: static;
+        }
+        .bar .steps {
+          overflow-x: auto;
+          max-width: 100%;
+        }
+        .bar .steps button {
+          flex: 0 0 32px;
+        }
+        .study {
+          grid-template-rows: auto 44vh auto;
+        }
+        .history,
+        .work {
+          padding-left: 16px;
+          padding-right: 16px;
+        }
+        .stagebar {
+          flex-wrap: wrap;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main id="app">
+      <noscript><p class="narrow">This page needs JavaScript to open the cases.</p></noscript>
+    </main>
+    <script>
+      "use strict";
+      (function () {
+        var SALT = "roy2J38A2p5p5V+AFa98Vw==",
+          ROUNDS = 600000,
+          STORE = "cardioworkup-review-",
+          app = document.getElementById("app");
+        var key = null,
+          index = null,
+          state = null,
+          urls = [],
+          cache = {},
+          view = null,
+          tick = null;
+
+        function el(tag, props) {
+          var n = document.createElement(tag),
+            i,
+            k;
+          for (k in props || {}) {
+            if (k === "text") {
+              n.textContent = props[k];
+            } else if (k === "on") {
+              for (i in props.on) {
+                n.addEventListener(i, props.on[i]);
+              }
+            } else if (k in n && k !== "list" && k !== "form") {
+              n[k] = props[k];
+            } else {
+              n.setAttribute(k, props[k]);
+            }
+          }
+          for (i = 2; i < arguments.length; i++) {
+            if (arguments[i] != null) {
+              n.append(arguments[i]);
+            }
+          }
+          return n;
+        }
+        function bytes(b64) {
+          return Uint8Array.from(atob(b64), function (c) {
+            return c.charCodeAt(0);
+          });
+        }
+        async function derive(code) {
+          var raw = await crypto.subtle.importKey("raw", new TextEncoder().encode(code), "PBKDF2", false, ["deriveKey"]);
+          return crypto.subtle.deriveKey(
+            { name: "PBKDF2", hash: "SHA-256", salt: bytes(SALT), iterations: ROUNDS },
+            raw,
+            { name: "AES-GCM", length: 256 },
+            false,
+            ["decrypt"]
+          );
+        }
+        async function load(name) {
+          var r = await fetch("data/" + name + ".bin");
+          if (!r.ok) {
+            throw new Error("network");
+          }
+          var b = await r.arrayBuffer();
+          return crypto.subtle.decrypt({ name: "AES-GCM", iv: b.slice(0, 12) }, key, b.slice(12));
+        }
+        async function loadJSON(name) {
+          return JSON.parse(new TextDecoder().decode(await load(name)));
+        }
+        function media(item) {
+          if (!cache[item.file]) {
+            cache[item.file] = load(item.file)
+              .then(function (b) {
+                var u = URL.createObjectURL(new Blob([b], { type: item.type }));
+                urls.push(u);
+                return u;
+              })
+              .catch(function (e) {
+                delete cache[item.file];
+                throw e;
+              });
+          }
+          return cache[item.file];
+        }
+        function save() {
+          try {
+            localStorage.setItem(STORE + index.release, JSON.stringify(state));
+            return true;
+          } catch (e) {
+            return false;
+          }
+        }
+        function rec(k) {
+          if (!state.cases[k]) {
+            state.cases[k] = { viewed: [], flags: [], seconds: 0 };
+          }
+          return state.cases[k];
+        }
+        function status(k) {
+          var c = state.cases[k];
+          if (!c) {
+            return ["Not started", ""];
+          }
+          if (c.skipped) {
+            return ["Skipped", "done"];
+          }
+          if (c.done) {
+            return ["Finished", "done"];
+          }
+          return c.viewed.length ? ["In progress", "mid"] : ["Not started", ""];
+        }
+        function show(node) {
+          clearInterval(tick);
+          view = null;
+          app.replaceChildren(node);
+          window.scrollTo(0, 0);
+        }
+
+        function gate(message) {
+          var input = el("input", { className: "field", id: "code", type: "text", autocomplete: "off", autocapitalize: "none", spellcheck: false });
+          var note = el("p", { className: "warn", role: "alert", text: message || "" });
+          var go = el("button", { className: "btn", type: "submit", text: "Open the cases" });
+          var form = el(
+            "form",
+            {
+              on: {
+                submit: function (e) {
+                  e.preventDefault();
+                  open(input.value, note, go);
+                },
+              },
+            },
+            el("label", { htmlFor: "code", text: "Access code" }),
+            el("div", { className: "codeline" }, input, go),
+            note
+          );
+          show(
+            el(
+              "div",
+              { className: "narrow" },
+              el("h1", { text: "CardioWorkup physician review" }),
+              el("p", {
+                text: "Ten published cardiology cases, each with its original images, videos and recordings. We ask you to check whether our reference diagnosis is correct.",
+              }),
+              form,
+              el("p", { className: "hint", text: "The code is in your invitation. If it does not work, ask the person who invited you." })
+            )
+          );
+          input.focus();
+        }
+        async function open(code, note, go) {
+          code = code
+            .trim()
+            .toLowerCase()
+            .replace(/[^a-z0-9]/g, "")
+            .replace(/(.{4})(?=.)/g, "$1-");
+          if (!code) {
+            note.textContent = "Enter the access code first.";
+            return;
+          }
+          if (!window.crypto || !crypto.subtle) {
+            note.textContent = "This browser cannot open the cases. Use a current version of Chrome, Edge, Firefox or Safari.";
+            return;
+          }
+          go.disabled = true;
+          go.textContent = "Opening";
+          note.textContent = "";
+          try {
+            key = await derive(code);
+            index = await loadJSON("index");
+            try {
+              sessionStorage.setItem(STORE + "code", code);
+            } catch (e) {}
+            var old = null;
+            try {
+              old = JSON.parse(localStorage.getItem(STORE + index.release));
+            } catch (e) {}
+            state = old || { release: index.release, who: { name: "", role: "", area: "" }, cases: {} };
+            home();
+          } catch (e) {
+            go.disabled = false;
+            go.textContent = "Open the cases";
+            note.textContent =
+              e.message === "network"
+                ? "The cases could not be downloaded. Check your connection and try again."
+                : "That code does not open the cases. Check it and try again.";
+          }
+        }
+
+        function person(k, label, opts) {
+          var f = opts ? el("select", { className: "field" }) : el("input", { className: "field", type: "text", autocomplete: "off" });
+          (opts || []).forEach(function (o) {
+            f.append(el("option", { value: o, text: o || "Choose" }));
+          });
+          f.value = state.who[k] || "";
+          f.addEventListener("input", function () {
+            state.who[k] = f.value;
+            save();
+          });
+          return el("label", { text: label }, f);
+        }
+        function home() {
+          var list = el("ol", { className: "cases" }),
+            next = null,
+            left = 0;
+          index.cases.forEach(function (c, i) {
+            var s = status(c.key);
+            if (s[1] !== "done") {
+              left++;
+              if (next === null) {
+                next = i;
+              }
+            }
+            list.append(
+              el(
+                "li",
+                {},
+                el(
+                  "button",
+                  {
+                    type: "button",
+                    on: {
+                      click: function () {
+                        start(i);
+                      },
+                    },
+                  },
+                  el("b", { text: "Case " + (i + 1) }),
+                  el("span", {
+                    className: "hint",
+                    text: state.cases[c.key] && state.cases[c.key].verdict ? "Reference diagnosis: " + state.cases[c.key].verdict.toLowerCase() : "",
+                  }),
+                  el("span", { className: "st " + s[1], text: s[0] })
+                )
+              )
+            );
+          });
+          var any = Object.keys(state.cases).length > 0;
+          show(
+            el(
+              "div",
+              { className: "home" },
+              el(
+                "div",
+                { className: "lead" },
+                el("h1", { text: left ? "Ten cases to review" : "All ten cases are finished" }),
+                left
+                  ? el("p", {
+                      text: "CardioWorkup tests whether AI agents can work up a cardiovascular case. We score each answer against a reference diagnosis quoted from the published article, and no physician has checked these references yet. For each case, read the reference diagnosis, compare it with the history, the studies and the article, and tell us whether it is correct.",
+                    })
+                  : el("p", { text: "Download your answers and send the file to the person who invited you. Nothing has been sent automatically." }),
+                left
+                  ? el("p", {
+                      text: "We expect about four minutes a case. You can stop at any point: answers are saved in this browser. The page also records how long each case takes and which studies you open.",
+                    })
+                  : null
+              ),
+              el(
+                "div",
+                { className: "who" },
+                person("name", "Name or initials"),
+                person("role", "Position", ["", "Attending", "Fellow", "Resident", "Other"]),
+                person("area", "Main area, such as echo or EP")
+              ),
+              el(
+                "div",
+                { className: "row" },
+                left
+                  ? el("button", {
+                      className: "btn",
+                      type: "button",
+                      text: any ? "Continue with case " + (next + 1) : "Start case 1",
+                      on: {
+                        click: function () {
+                          start(next);
+                        },
+                      },
+                    })
+                  : null,
+                any ? el("button", { className: left ? "quiet" : "btn", type: "button", text: "Download my answers", on: { click: download } }) : null
+              ),
+              list,
+              el("p", {
+                className: "hint",
+                text: "Images come from open-access articles under Creative Commons licenses. The full credit appears with each reference diagnosis.",
+              })
+            )
+          );
+        }
+        function download() {
+          var out = { release: state.release, exportedAt: new Date().toISOString(), reviewer: state.who, cases: {} };
+          index.cases.forEach(function (c) {
+            if (state.cases[c.key]) {
+              out.cases[c.key] = state.cases[c.key];
+            }
+          });
+          var u = URL.createObjectURL(new Blob([JSON.stringify(out, null, 1)], { type: "application/json" }));
+          var who = (state.who.name || "reviewer").trim().replace(/[^\p{L}\p{N}]+/gu, "-");
+          var a = el("a", { href: u, download: "cardioworkup-" + state.release + "-" + who + ".json" });
+          document.body.append(a);
+          a.click();
+          a.remove();
+          setTimeout(function () {
+            URL.revokeObjectURL(u);
+          }, 5000);
+        }
+
+        async function start(i) {
+          urls.forEach(function (u) {
+            URL.revokeObjectURL(u);
+          });
+          urls = [];
+          cache = {};
+          show(el("p", { className: "narrow", text: "Loading case " + (i + 1) }));
+          var k = index.cases[i].key,
+            data;
+          try {
+            data = await loadJSON(index.cases[i].file);
+          } catch (e) {
+            show(
+              el(
+                "div",
+                { className: "narrow" },
+                el("p", { className: "warn", text: "Case " + (i + 1) + " could not be downloaded. Your saved answers are safe." }),
+                el(
+                  "div",
+                  { className: "row" },
+                  el("button", {
+                    className: "btn",
+                    type: "button",
+                    text: "Try again",
+                    on: {
+                      click: function () {
+                        start(i);
+                      },
+                    },
+                  }),
+                  el("button", { className: "quiet", type: "button", text: "Back to all cases", on: { click: home } })
+                )
+              )
+            );
+            return;
+          }
+          render(i, k, data);
+        }
+        function render(i, k, data) {
+          var r = rec(k),
+            zoom = 1,
+            current = -1,
+            rate = 1;
+          var title = el("h2", {}),
+            tools = el("div", { className: "tools" }),
+            stage = el("div", { className: "stage", tabIndex: 0 }),
+            strip = el("div", { className: "strip" });
+          var steps = el("nav", { className: "steps", "aria-label": "Cases" });
+          index.cases.forEach(function (c, n) {
+            var b = el("button", {
+              type: "button",
+              className: status(c.key)[1] === "done" ? "done" : "",
+              text: String(n + 1),
+              "aria-label": "Case " + (n + 1) + ", " + status(c.key)[0],
+              on: {
+                click: function () {
+                  start(n);
+                },
+              },
+            });
+            if (n === i) {
+              b.setAttribute("aria-current", "page");
+            }
+            steps.append(b);
+          });
+          var thumbs = data.media.map(function (m, n) {
+            var pic = el("span", { className: "pic" });
+            if (m.thumb) {
+              pic.style.backgroundImage = "url(" + m.thumb + ")";
+            } else {
+              pic.textContent = "Sound";
+            }
+            var b = el(
+              "button",
+              {
+                type: "button",
+                on: {
+                  click: function () {
+                    pick(n);
+                  },
+                },
+              },
+              pic,
+              el("span", { className: "name", text: m.label + (m.kind === "video" ? " video" : "") })
+            );
+            if (r.viewed.indexOf(n) >= 0) {
+              b.classList.add("seen");
+            }
+            strip.append(b);
+            return b;
+          });
+          function fit(node, m) {
+            var s = Math.min((stage.clientWidth - 16) / m.w, (stage.clientHeight - 8) / m.h) * zoom;
+            node.style.width = Math.round(m.w * s) + "px";
+            node.style.height = Math.round(m.h * s) + "px";
+          }
+          function tool(text, label, fn, on) {
+            var b = el("button", { type: "button", text: text, "aria-label": label, title: label, on: { click: fn } });
+            if (on !== undefined) {
+              b.setAttribute("aria-pressed", String(on));
+            }
+            return b;
+          }
+          function pick(n) {
+            var m = data.media[n];
+            current = n;
+            zoom = 1;
+            title.textContent = m.label + (m.kind === "video" ? " video" : "");
+            thumbs.forEach(function (t, j) {
+              if (j === n) {
+                t.setAttribute("aria-current", "true");
+                t.scrollIntoView({ block: "nearest", inline: "nearest" });
+              } else {
+                t.removeAttribute("aria-current");
+              }
+            });
+            tools.replaceChildren();
+            stage.replaceChildren(el("p", { className: "wait", text: "Loading" }));
+            media(m)
+              .then(function (u) {
+                if (current !== n || !stage.isConnected) {
+                  return;
+                }
+                var node;
+                if (m.kind === "image") {
+                  node = el("img", { src: u, alt: m.label, draggable: false });
+                  var apply = function (z) {
+                    zoom = Math.max(1, Math.min(6, z));
+                    fit(node, m);
+                    node.classList.toggle("pan", zoom > 1);
+                  };
+                  node.addEventListener("dblclick", function () {
+                    apply(zoom > 1 ? 1 : 2.5);
+                  });
+                  drag(node);
+                  tools.append(
+                    tool("−", "Zoom out", function () {
+                      apply(zoom / 1.5);
+                    }),
+                    tool("+", "Zoom in", function () {
+                      apply(zoom * 1.5);
+                    }),
+                    tool("Fit", "Fit to window", function () {
+                      apply(1);
+                    })
+                  );
+                  apply(1);
+                } else if (m.kind === "video") {
+                  node = el("video", {
+                    src: u,
+                    controls: true,
+                    loop: true,
+                    muted: true,
+                    playsInline: true,
+                    autoplay: true,
+                    "aria-label": m.label + " video",
+                  });
+                  node.addEventListener("loadedmetadata", function () {
+                    node.playbackRate = rate;
+                  });
+                  [1, 0.5, 0.25].forEach(function (v) {
+                    tools.append(
+                      tool(
+                        v + "×",
+                        "Play at " + v + " speed",
+                        function () {
+                          rate = v;
+                          node.playbackRate = v;
+                          Array.from(tools.children).forEach(function (b, j) {
+                            b.setAttribute("aria-pressed", String([1, 0.5, 0.25][j] === v));
+                          });
+                        },
+                        v === rate
+                      )
+                    );
+                  });
+                  fit(node, m);
+                } else {
+                  node = el(
+                    "div",
+                    { className: "audio" },
+                    el("p", { text: "Low-pitched sounds are hard to hear on laptop speakers. Use headphones." }),
+                    el("audio", { src: u, controls: true, loop: true })
+                  );
+                }
+                stage.replaceChildren(node);
+                if (r.viewed.indexOf(n) < 0) {
+                  r.viewed.push(n);
+                  save();
+                }
+                thumbs[n].classList.add("seen");
+                if (data.media[n + 1]) {
+                  media(data.media[n + 1]).catch(function () {});
+                }
+              })
+              .catch(function () {
+                if (current !== n) {
+                  return;
+                }
+                stage.replaceChildren(
+                  el(
+                    "div",
+                    { className: "audio" },
+                    el("p", { text: "This study could not be downloaded." }),
+                    el("button", {
+                      className: "btn",
+                      type: "button",
+                      text: "Try again",
+                      on: {
+                        click: function () {
+                          pick(n);
+                        },
+                      },
+                    })
+                  )
+                );
+              });
+          }
+          function drag(node) {
+            node.addEventListener("pointerdown", function (e) {
+              if (zoom <= 1 || e.pointerType === "touch") {
+                return;
+              }
+              var x = e.clientX,
+                y = e.clientY,
+                l = stage.scrollLeft,
+                t = stage.scrollTop;
+              node.setPointerCapture(e.pointerId);
+              var mv = function (v) {
+                stage.scrollLeft = l - (v.clientX - x);
+                stage.scrollTop = t - (v.clientY - y);
+              };
+              node.addEventListener("pointermove", mv);
+              node.addEventListener(
+                "pointerup",
+                function () {
+                  node.removeEventListener("pointermove", mv);
+                },
+                { once: true }
+              );
+            });
+          }
+          var facts = el("dl", {});
+          data.text.forEach(function (t) {
+            facts.append(el("div", {}, el("dt", { text: t.label }), el("dd", { text: t.text })));
+          });
+          var s = data.source,
+            quotes = el("ul", {});
+          data.reference.forEach(function (t) {
+            quotes.append(el("li", { text: t }));
+          });
+          var ref = el(
+            "section",
+            { className: "ref", "aria-label": "Reference diagnosis" },
+            el("h3", { text: "Reference diagnosis" }),
+            quotes,
+            el(
+              "p",
+              { className: "src" },
+              "Quoted from " + s.authors + ", “" + s.title + ".” JACC: Case Reports, " + s.year + ". ",
+              el("a", { href: "https://doi.org/" + s.doi, target: "_blank", rel: "noopener noreferrer", text: "Read the article" }),
+              ". Images © the authors, ",
+              el("a", { href: s.licenseUrl, target: "_blank", rel: "noopener noreferrer", text: s.license }),
+              ", shown unaltered. Video soundtracks are left out."
+            )
+          );
+          var work = el("div", { className: "work" });
+          var sheet = el(
+            "aside",
+            { className: "sheet" },
+            el(
+              "section",
+              { className: "history" },
+              ref,
+              facts,
+              el("p", { className: "hint", text: "Also quoted from the article, so some sentences are fragments." })
+            ),
+            work
+          );
+          show(
+            el(
+              "div",
+              {},
+              el("header", { className: "bar" }, el("button", { className: "quiet", type: "button", text: "All cases", on: { click: home } }), steps),
+              el(
+                "div",
+                { className: "case" },
+                el("section", { className: "study", "aria-label": "Studies" }, el("div", { className: "stagebar" }, title, tools), stage, strip),
+                sheet
+              )
+            )
+          );
+          view = {
+            pick: pick,
+            now: function () {
+              return current;
+            },
+            count: data.media.length,
+            refit: function () {
+              var n = stage.firstElementChild,
+                m = data.media[current];
+              if (n && (n.tagName === "IMG" || n.tagName === "VIDEO")) {
+                fit(n, m);
+              }
+            },
+          };
+          tick = setInterval(function () {
+            if (document.visibilityState !== "visible" || r.done || r.skipped) {
+              return;
+            }
+            r.seconds += 1;
+            if (r.seconds % 5 === 0) {
+              save();
+            }
+          }, 1000);
+          pick(0);
+          review();
+
+          function choice(field, legend, hint, opts, changed) {
+            var box = el("div", { className: "opts" });
+            opts.forEach(function (o) {
+              var inp = el("input", {
+                type: "radio",
+                name: field,
+                value: o,
+                checked: r[field] === o,
+                on: {
+                  change: function () {
+                    r[field] = o;
+                    save();
+                    if (changed) {
+                      changed();
+                    }
+                  },
+                },
+              });
+              box.append(el("label", {}, inp, el("span", { text: o })));
+            });
+            return el("fieldset", { className: "q" }, el("legend", { text: legend }), el("p", { className: "hint", text: hint }), box);
+          }
+          function area(field, label, hint, rows) {
+            var id = "f-" + field,
+              t = el("textarea", { className: "field", id: id, rows: rows || 2, value: r[field] || "" });
+            t.addEventListener("input", function () {
+              r[field] = t.value;
+              save();
+            });
+            return el(
+              "div",
+              { className: "q" },
+              el("label", { htmlFor: id }, el("b", { text: label })),
+              hint ? el("p", { className: "hint", text: hint }) : null,
+              t
+            );
+          }
+          function nextCase() {
+            var n = null,
+              j;
+            for (j = 1; j <= index.cases.length; j++) {
+              var c = index.cases[(i + j) % index.cases.length];
+              if (status(c.key)[1] !== "done") {
+                n = (i + j) % index.cases.length;
+                break;
+              }
+            }
+            if (n === null) {
+              home();
+            } else {
+              start(n);
+            }
+          }
+          function review() {
+            var note = el("p", { className: "warn", role: "alert" }),
+              asked = false;
+            if (r.skipped) {
+              work.replaceChildren(
+                el(
+                  "div",
+                  { className: "q" },
+                  el("p", { text: "You skipped this case." }),
+                  el("button", {
+                    className: "btn",
+                    type: "button",
+                    text: "Review it after all",
+                    on: {
+                      click: function () {
+                        r.skipped = false;
+                        save();
+                        review();
+                      },
+                    },
+                  })
+                )
+              );
+              return;
+            }
+            var correction = area("correction", "What should it say?");
+            function disputed() {
+              return r.verdict === "Needs a change" || r.verdict === "Wrong";
+            }
+            function toggle() {
+              correction.hidden = !disputed();
+            }
+            toggle();
+            var flags = el("div", { className: "checks" });
+            [
+              "An image gives the answer away",
+              "A study is labeled wrongly",
+              "Images are too small or unclear",
+              "Studies from later or after treatment are mixed in",
+              "Key history or results are missing",
+            ].forEach(function (f) {
+              flags.append(
+                el(
+                  "label",
+                  {},
+                  el("input", {
+                    type: "checkbox",
+                    checked: r.flags.indexOf(f) >= 0,
+                    on: {
+                      change: function (e) {
+                        r.flags = r.flags.filter(function (x) {
+                          return x !== f;
+                        });
+                        if (e.target.checked) {
+                          r.flags.push(f);
+                        }
+                        save();
+                      },
+                    },
+                  }),
+                  el("span", { text: f })
+                )
+              );
+            });
+            work.replaceChildren(
+              choice(
+                "verdict",
+                "Is the reference diagnosis correct?",
+                "Correct means it is the right final diagnosis for this patient, going by the case and the article.",
+                ["Correct", "Needs a change", "Wrong", "Cannot tell"],
+                toggle
+              ),
+              correction,
+              choice("enough", "Is the material enough to reach this diagnosis?", "Only the history and studies on this page, without the article.", [
+                "Yes",
+                "Partly",
+                "No",
+              ]),
+              el(
+                "fieldset",
+                { className: "q" },
+                el("legend", { text: "Problems with this case" }),
+                el("p", { className: "hint", text: "Select any that apply." }),
+                flags
+              ),
+              area("comment", "Anything else?"),
+              el(
+                "div",
+                { className: "q" },
+                el("button", {
+                  className: "btn",
+                  type: "button",
+                  text: "Save and go to the next case",
+                  on: {
+                    click: function () {
+                      if (!r.verdict) {
+                        note.textContent = "Say whether the reference diagnosis is correct.";
+                        return;
+                      }
+                      if (!r.enough) {
+                        note.textContent = "Say whether the material is enough.";
+                        return;
+                      }
+                      var unseen = view.count - r.viewed.length;
+                      if (unseen > 0 && !asked) {
+                        asked = true;
+                        note.textContent =
+                          unseen +
+                          (unseen === 1 ? " study has" : " studies have") +
+                          " not been opened yet. Select “Save and go to the next case” again to continue anyway.";
+                        return;
+                      }
+                      if (!disputed()) {
+                        delete r.correction;
+                      }
+                      r.done = true;
+                      r.finishedAt = new Date().toISOString();
+                      if (!save()) {
+                        note.textContent = "This browser is not saving answers. Go to “All cases” and download them now.";
+                        return;
+                      }
+                      nextCase();
+                    },
+                  },
+                }),
+                note,
+                el("button", {
+                  className: "quiet",
+                  type: "button",
+                  text: "Skip: outside my area",
+                  on: {
+                    click: function () {
+                      r.skipped = true;
+                      save();
+                      nextCase();
+                    },
+                  },
+                })
+              )
+            );
+          }
+        }
+        document.addEventListener("keydown", function (e) {
+          if (!view || /^(INPUT|TEXTAREA|SELECT|VIDEO|AUDIO)$/.test(e.target.tagName) || e.altKey || e.ctrlKey || e.metaKey) {
+            return;
+          }
+          var n = view.now() + (e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0);
+          if (n !== view.now() && n >= 0 && n < view.count) {
+            e.preventDefault();
+            view.pick(n);
+          }
+        });
+        window.addEventListener("resize", function () {
+          if (view) {
+            view.refit();
+          }
+        });
+        window.addEventListener("beforeunload", function () {
+          if (state) {
+            save();
+          }
+        });
+
+        var given = decodeURIComponent(location.hash.replace(/^#/, "")),
+          kept = null;
+        if (given) {
+          history.replaceState(null, "", location.pathname + location.search);
+        }
+        try {
+          kept = sessionStorage.getItem(STORE + "code");
+        } catch (e) {}
+        gate();
+        if (given || kept) {
+          var f = app.querySelector("input");
+          f.value = given || kept;
+          app.querySelector("form").requestSubmit();
+        }
+      })();
+    </script>
+  </body>
+</html>

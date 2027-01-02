@@ -221,6 +221,10 @@ defaults:
       path: "assets"
     values:
       sitemap: false
+  - scope:
+      path: "cardioworkup-review"
+    values:
+      sitemap: false
 
 sass:
   style: compressed
